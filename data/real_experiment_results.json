@@ -1,0 +1,1388 @@
+{
+  "infocom_results": {
+    "CLECORouter": [
+      {
+        "created": 335.0,
+        "started": 20971.0,
+        "relayed": 17438.0,
+        "aborted": 3533.0,
+        "dropped": 17088.0,
+        "delivered": 88.0,
+        "delivery_prob": 0.2627,
+        "overhead_ratio": 197.1591,
+        "latency_avg": 1846.9318,
+        "latency_med": 553.0,
+        "hopcount_avg": 2.4773,
+        "buffertime_avg": 960.2076,
+        "abortion_recovery_rate": 0.024302678818006077,
+        "fisher_info_metric": 0.18749429227136558
+      },
+      {
+        "created": 334.0,
+        "started": 20212.0,
+        "relayed": 16559.0,
+        "aborted": 3653.0,
+        "dropped": 16212.0,
+        "delivered": 105.0,
+        "delivery_prob": 0.3144,
+        "overhead_ratio": 156.7048,
+        "latency_avg": 2557.9714,
+        "latency_med": 965.0,
+        "hopcount_avg": 2.4667,
+        "buffertime_avg": 942.243,
+        "abortion_recovery_rate": 0.02794039382650346,
+        "fisher_info_metric": 0.2419158216005576
+      },
+      {
+        "created": 333.0,
+        "started": 21027.0,
+        "relayed": 17321.0,
+        "aborted": 3706.0,
+        "dropped": 16819.0,
+        "delivered": 99.0,
+        "delivery_prob": 0.2973,
+        "overhead_ratio": 173.9596,
+        "latency_avg": 1465.1111,
+        "latency_med": 671.0,
+        "hopcount_avg": 2.3232,
+        "buffertime_avg": 1001.5387,
+        "abortion_recovery_rate": 0.026018396846254926,
+        "fisher_info_metric": 0.2220950378862783
+      }
+    ],
+    "SemInfoDTNRouter": [
+      {
+        "created": 335.0,
+        "started": 1703.0,
+        "relayed": 665.0,
+        "aborted": 1038.0,
+        "dropped": 700.0,
+        "delivered": 59.0,
+        "delivery_prob": 0.1761,
+        "overhead_ratio": 10.2712,
+        "latency_avg": 2773.5932,
+        "latency_med": 1277.0,
+        "hopcount_avg": 1.7119,
+        "buffertime_avg": 15138.0329,
+        "abortion_recovery_rate": 0.053783044667274384,
+        "fisher_info_metric": 0.21068417237524584
+      },
+      {
+        "created": 334.0,
+        "started": 1783.0,
+        "relayed": 768.0,
+        "aborted": 1015.0,
+        "dropped": 801.0,
+        "delivered": 49.0,
+        "delivery_prob": 0.1467,
+        "overhead_ratio": 14.6735,
+        "latency_avg": 2016.0204,
+        "latency_med": 1353.0,
+        "hopcount_avg": 1.6531,
+        "buffertime_avg": 14968.1898,
+        "abortion_recovery_rate": 0.046052631578947366,
+        "fisher_info_metric": 0.1529579294520501
+      },
+      {
+        "created": 333.0,
+        "started": 1680.0,
+        "relayed": 766.0,
+        "aborted": 914.0,
+        "dropped": 752.0,
+        "delivered": 61.0,
+        "delivery_prob": 0.1832,
+        "overhead_ratio": 11.5574,
+        "latency_avg": 1822.6721,
+        "latency_med": 1278.0,
+        "hopcount_avg": 1.5738,
+        "buffertime_avg": 14866.5173,
+        "abortion_recovery_rate": 0.06256410256410257,
+        "fisher_info_metric": 0.21417127413844222
+      }
+    ],
+    "ARIARouter_new": [
+      {
+        "created": 335.0,
+        "started": 1735.0,
+        "relayed": 917.0,
+        "aborted": 818.0,
+        "dropped": 592.0,
+        "delivered": 93.0,
+        "delivery_prob": 0.2776,
+        "overhead_ratio": 8.8602,
+        "latency_avg": 2149.1398,
+        "latency_med": 774.0,
+        "hopcount_avg": 2.4516,
+        "buffertime_avg": 14382.3142,
+        "abortion_recovery_rate": 0.10208562019758508,
+        "fisher_info_metric": 0.3835232345807463
+      },
+      {
+        "created": 334.0,
+        "started": 1635.0,
+        "relayed": 892.0,
+        "aborted": 743.0,
+        "dropped": 577.0,
+        "delivered": 99.0,
+        "delivery_prob": 0.2964,
+        "overhead_ratio": 8.0101,
+        "latency_avg": 2168.9899,
+        "latency_med": 1085.0,
+        "hopcount_avg": 2.4949,
+        "buffertime_avg": 14615.6586,
+        "abortion_recovery_rate": 0.11757719714964371,
+        "fisher_info_metric": 0.4267744548060319
+      },
+      {
+        "created": 333.0,
+        "started": 1570.0,
+        "relayed": 899.0,
+        "aborted": 671.0,
+        "dropped": 552.0,
+        "delivered": 97.0,
+        "delivery_prob": 0.2913,
+        "overhead_ratio": 8.268,
+        "latency_avg": 1871.732,
+        "latency_med": 941.0,
+        "hopcount_avg": 2.2784,
+        "buffertime_avg": 15019.1087,
+        "abortion_recovery_rate": 0.12630208333333334,
+        "fisher_info_metric": 0.4139386460761297
+      }
+    ],
+    "BubbleRapRouter": [
+      {
+        "created": 335.0,
+        "started": 66104.0,
+        "relayed": 63263.0,
+        "aborted": 2839.0,
+        "dropped": 62875.0,
+        "delivered": 76.0,
+        "delivery_prob": 0.2269,
+        "overhead_ratio": 831.4079,
+        "latency_avg": 2683.5263,
+        "latency_med": 871.0,
+        "hopcount_avg": 3.2763,
+        "buffertime_avg": 237.2316,
+        "abortion_recovery_rate": 0.02607204116638079,
+        "fisher_info_metric": 0.1275981730901956
+      },
+      {
+        "created": 334.0,
+        "started": 68585.0,
+        "relayed": 65765.0,
+        "aborted": 2819.0,
+        "dropped": 65296.0,
+        "delivered": 101.0,
+        "delivery_prob": 0.3024,
+        "overhead_ratio": 650.1386,
+        "latency_avg": 3825.6733,
+        "latency_med": 1662.0,
+        "hopcount_avg": 3.198,
+        "buffertime_avg": 229.8897,
+        "abortion_recovery_rate": 0.03458904109589041,
+        "fisher_info_metric": 0.18700944907078268
+      },
+      {
+        "created": 333.0,
+        "started": 70505.0,
+        "relayed": 67589.0,
+        "aborted": 2915.0,
+        "dropped": 67086.0,
+        "delivered": 97.0,
+        "delivery_prob": 0.2913,
+        "overhead_ratio": 695.7938,
+        "latency_avg": 2104.3505,
+        "latency_med": 1001.0,
+        "hopcount_avg": 2.9794,
+        "buffertime_avg": 235.3636,
+        "abortion_recovery_rate": 0.032204515272244355,
+        "fisher_info_metric": 0.1769830888438693
+      }
+    ],
+    "RLRouter": [
+      {
+        "created": 335.0,
+        "started": 72630.0,
+        "relayed": 69493.0,
+        "aborted": 3135.0,
+        "dropped": 68635.0,
+        "delivered": 123.0,
+        "delivery_prob": 0.3672,
+        "overhead_ratio": 563.9837,
+        "latency_avg": 1909.6911,
+        "latency_med": 763.0,
+        "hopcount_avg": 4.4878,
+        "buffertime_avg": 385.4855,
+        "abortion_recovery_rate": 0.037753222836095765,
+        "fisher_info_metric": 0.2412507010289809
+      },
+      {
+        "created": 334.0,
+        "started": 70060.0,
+        "relayed": 66915.0,
+        "aborted": 3143.0,
+        "dropped": 65896.0,
+        "delivered": 136.0,
+        "delivery_prob": 0.4072,
+        "overhead_ratio": 491.0221,
+        "latency_avg": 2222.4338,
+        "latency_med": 1089.0,
+        "hopcount_avg": 4.7647,
+        "buffertime_avg": 371.2429,
+        "abortion_recovery_rate": 0.04147605977432144,
+        "fisher_info_metric": 0.2783093221343129
+      },
+      {
+        "created": 333.0,
+        "started": 70246.0,
+        "relayed": 67094.0,
+        "aborted": 3151.0,
+        "dropped": 66165.0,
+        "delivered": 136.0,
+        "delivery_prob": 0.4084,
+        "overhead_ratio": 492.3382,
+        "latency_avg": 2103.6618,
+        "latency_med": 983.0,
+        "hopcount_avg": 4.4191,
+        "buffertime_avg": 367.8205,
+        "abortion_recovery_rate": 0.041375114085792516,
+        "fisher_info_metric": 0.2790259430606783
+      }
+    ],
+    "EpidemicRouter": [
+      {
+        "created": 335.0,
+        "started": 88220.0,
+        "relayed": 85044.0,
+        "aborted": 3175.0,
+        "dropped": 84199.0,
+        "delivered": 56.0,
+        "delivery_prob": 0.1672,
+        "overhead_ratio": 1517.6429,
+        "latency_avg": 1959.7857,
+        "latency_med": 785.0,
+        "hopcount_avg": 8.6786,
+        "buffertime_avg": 351.6466,
+        "abortion_recovery_rate": 0.017332095326524296,
+        "fisher_info_metric": 0.08119539902287906
+      },
+      {
+        "created": 334.0,
+        "started": 84652.0,
+        "relayed": 81596.0,
+        "aborted": 3054.0,
+        "dropped": 80491.0,
+        "delivered": 52.0,
+        "delivery_prob": 0.1557,
+        "overhead_ratio": 1568.1538,
+        "latency_avg": 2465.7692,
+        "latency_med": 1019.0,
+        "hopcount_avg": 8.8846,
+        "buffertime_avg": 349.773,
+        "abortion_recovery_rate": 0.01674179008370895,
+        "fisher_info_metric": 0.07395942469966973
+      },
+      {
+        "created": 333.0,
+        "started": 92171.0,
+        "relayed": 89021.0,
+        "aborted": 3147.0,
+        "dropped": 87916.0,
+        "delivered": 61.0,
+        "delivery_prob": 0.1832,
+        "overhead_ratio": 1458.3607,
+        "latency_avg": 2624.6393,
+        "latency_med": 1058.0,
+        "hopcount_avg": 8.4426,
+        "buffertime_avg": 360.4162,
+        "abortion_recovery_rate": 0.019014962593516208,
+        "fisher_info_metric": 0.09125192986355572
+      }
+    ],
+    "ProphetRouter": [
+      {
+        "created": 335.0,
+        "started": 82154.0,
+        "relayed": 79362.0,
+        "aborted": 2791.0,
+        "dropped": 79097.0,
+        "delivered": 88.0,
+        "delivery_prob": 0.2627,
+        "overhead_ratio": 900.8409,
+        "latency_avg": 2234.8864,
+        "latency_med": 858.0,
+        "hopcount_avg": 4.0568,
+        "buffertime_avg": 246.4625,
+        "abortion_recovery_rate": 0.0305661688086141,
+        "fisher_info_metric": 0.1510890029999659
+      },
+      {
+        "created": 334.0,
+        "started": 75202.0,
+        "relayed": 72358.0,
+        "aborted": 2843.0,
+        "dropped": 71984.0,
+        "delivered": 101.0,
+        "delivery_prob": 0.3024,
+        "overhead_ratio": 715.4158,
+        "latency_avg": 3279.9307,
+        "latency_med": 1738.0,
+        "hopcount_avg": 4.1485,
+        "buffertime_avg": 249.2493,
+        "abortion_recovery_rate": 0.034307065217391304,
+        "fisher_info_metric": 0.18465059886087937
+      },
+      {
+        "created": 333.0,
+        "started": 79466.0,
+        "relayed": 76644.0,
+        "aborted": 2820.0,
+        "dropped": 76294.0,
+        "delivered": 104.0,
+        "delivery_prob": 0.3123,
+        "overhead_ratio": 735.9615,
+        "latency_avg": 2214.0865,
+        "latency_med": 1055.0,
+        "hopcount_avg": 3.8365,
+        "buffertime_avg": 240.8311,
+        "abortion_recovery_rate": 0.03556771545827633,
+        "fisher_info_metric": 0.19117724452475696
+      }
+    ],
+    "SprayAndWaitRouter": [
+      {
+        "created": 335.0,
+        "started": 2009.0,
+        "relayed": 1306.0,
+        "aborted": 703.0,
+        "dropped": 766.0,
+        "delivered": 97.0,
+        "delivery_prob": 0.2896,
+        "overhead_ratio": 12.4639,
+        "latency_avg": 1853.134,
+        "latency_med": 553.0,
+        "hopcount_avg": 2.4433,
+        "buffertime_avg": 11591.9426,
+        "abortion_recovery_rate": 0.12125,
+        "fisher_info_metric": 0.3688339291335562
+      },
+      {
+        "created": 334.0,
+        "started": 2051.0,
+        "relayed": 1297.0,
+        "aborted": 754.0,
+        "dropped": 762.0,
+        "delivered": 108.0,
+        "delivery_prob": 0.3234,
+        "overhead_ratio": 11.0093,
+        "latency_avg": 2201.713,
+        "latency_med": 1042.0,
+        "hopcount_avg": 2.5648,
+        "buffertime_avg": 11639.3307,
+        "abortion_recovery_rate": 0.12529002320185614,
+        "fisher_info_metric": 0.43526121665530415
+      },
+      {
+        "created": 333.0,
+        "started": 1949.0,
+        "relayed": 1292.0,
+        "aborted": 657.0,
+        "dropped": 714.0,
+        "delivered": 105.0,
+        "delivery_prob": 0.3153,
+        "overhead_ratio": 11.3048,
+        "latency_avg": 1745.419,
+        "latency_med": 592.0,
+        "hopcount_avg": 2.4952,
+        "buffertime_avg": 12289.958,
+        "abortion_recovery_rate": 0.1377952755905512,
+        "fisher_info_metric": 0.4189136108903921
+      }
+    ],
+    "MaxPropRouter": [
+      {
+        "created": 335.0,
+        "started": 43209.0,
+        "relayed": 40057.0,
+        "aborted": 3151.0,
+        "dropped": 22903.0,
+        "delivered": 167.0,
+        "delivery_prob": 0.4985,
+        "overhead_ratio": 238.8623,
+        "latency_avg": 1609.2455,
+        "latency_med": 706.0,
+        "hopcount_avg": 4.7844,
+        "buffertime_avg": 524.3876,
+        "abortion_recovery_rate": 0.050331525015069316,
+        "fisher_info_metric": 0.3941775337607415
+      },
+      {
+        "created": 334.0,
+        "started": 32715.0,
+        "relayed": 30323.0,
+        "aborted": 2390.0,
+        "dropped": 8516.0,
+        "delivered": 185.0,
+        "delivery_prob": 0.5539,
+        "overhead_ratio": 162.9081,
+        "latency_avg": 1946.7622,
+        "latency_med": 1068.0,
+        "hopcount_avg": 4.7568,
+        "buffertime_avg": 710.2694,
+        "abortion_recovery_rate": 0.07184466019417475,
+        "fisher_info_metric": 0.4745689309075434
+      },
+      {
+        "created": 333.0,
+        "started": 34745.0,
+        "relayed": 32442.0,
+        "aborted": 2302.0,
+        "dropped": 10861.0,
+        "delivered": 194.0,
+        "delivery_prob": 0.5826,
+        "overhead_ratio": 166.2268,
+        "latency_avg": 1899.299,
+        "latency_med": 944.0,
+        "hopcount_avg": 4.4021,
+        "buffertime_avg": 708.2786,
+        "abortion_recovery_rate": 0.07772435897435898,
+        "fisher_info_metric": 0.5020221189185504
+      }
+    ]
+  },
+  "helsinki_density_results": {
+    "CLECORouter": {
+      "20": [
+        {
+          "created": 509.0,
+          "started": 349.0,
+          "relayed": 179.0,
+          "aborted": 170.0,
+          "dropped": 497.0,
+          "delivered": 43.0,
+          "delivery_prob": 0.0845,
+          "overhead_ratio": 3.1628,
+          "latency_avg": 1736.6558,
+          "latency_med": 1157.7,
+          "hopcount_avg": 1.2326,
+          "buffertime_avg": 2482.4032,
+          "abortion_recovery_rate": 0.20187793427230047,
+          "fisher_info_metric": 0.1317968904221967
+        },
+        {
+          "created": 507.0,
+          "started": 355.0,
+          "relayed": 180.0,
+          "aborted": 175.0,
+          "dropped": 479.0,
+          "delivered": 54.0,
+          "delivery_prob": 0.1065,
+          "overhead_ratio": 2.3333,
+          "latency_avg": 2662.4852,
+          "latency_med": 1750.0,
+          "hopcount_avg": 1.1481,
+          "buffertime_avg": 2665.5065,
+          "abortion_recovery_rate": 0.23580786026200873,
+          "fisher_info_metric": 0.19364255304093841
+        }
+      ],
+      "50": [
+        {
+          "created": 511.0,
+          "started": 1811.0,
+          "relayed": 917.0,
+          "aborted": 894.0,
+          "dropped": 973.0,
+          "delivered": 76.0,
+          "delivery_prob": 0.1487,
+          "overhead_ratio": 11.0658,
+          "latency_avg": 3547.3632,
+          "latency_med": 2806.0,
+          "hopcount_avg": 1.5263,
+          "buffertime_avg": 2708.1197,
+          "abortion_recovery_rate": 0.07835051546391752,
+          "fisher_info_metric": 0.18505858694814334
+        },
+        {
+          "created": 504.0,
+          "started": 1804.0,
+          "relayed": 836.0,
+          "aborted": 968.0,
+          "dropped": 819.0,
+          "delivered": 94.0,
+          "delivery_prob": 0.1865,
+          "overhead_ratio": 7.8936,
+          "latency_avg": 3692.4915,
+          "latency_med": 3012.3,
+          "hopcount_avg": 1.5106,
+          "buffertime_avg": 3042.0214,
+          "abortion_recovery_rate": 0.08851224105461393,
+          "fisher_info_metric": 0.2666277996862915
+        }
+      ],
+      "100": [
+        {
+          "created": 510.0,
+          "started": 6500.0,
+          "relayed": 3114.0,
+          "aborted": 3385.0,
+          "dropped": 2401.0,
+          "delivered": 118.0,
+          "delivery_prob": 0.2314,
+          "overhead_ratio": 25.3898,
+          "latency_avg": 3938.7085,
+          "latency_med": 3785.7,
+          "hopcount_avg": 2.1864,
+          "buffertime_avg": 2224.015,
+          "abortion_recovery_rate": 0.03368541250356837,
+          "fisher_info_metric": 0.25880996511411014
+        },
+        {
+          "created": 505.0,
+          "started": 6484.0,
+          "relayed": 3236.0,
+          "aborted": 3248.0,
+          "dropped": 2528.0,
+          "delivered": 136.0,
+          "delivery_prob": 0.2693,
+          "overhead_ratio": 22.7941,
+          "latency_avg": 4028.7838,
+          "latency_med": 3547.8,
+          "hopcount_avg": 2.0147,
+          "buffertime_avg": 2036.1015,
+          "abortion_recovery_rate": 0.04018912529550828,
+          "fisher_info_metric": 0.31777687407697297
+        }
+      ],
+      "200": [
+        {
+          "created": 509.0,
+          "started": 22007.0,
+          "relayed": 10239.0,
+          "aborted": 11766.0,
+          "dropped": 8349.0,
+          "delivered": 138.0,
+          "delivery_prob": 0.2711,
+          "overhead_ratio": 73.1957,
+          "latency_avg": 2722.1428,
+          "latency_med": 2041.0,
+          "hopcount_avg": 2.1667,
+          "buffertime_avg": 1396.7675,
+          "abortion_recovery_rate": 0.011592741935483871,
+          "fisher_info_metric": 0.2520840298309821
+        },
+        {
+          "created": 505.0,
+          "started": 21630.0,
+          "relayed": 10317.0,
+          "aborted": 11310.0,
+          "dropped": 8267.0,
+          "delivered": 157.0,
+          "delivery_prob": 0.3109,
+          "overhead_ratio": 64.7134,
+          "latency_avg": 3004.7662,
+          "latency_med": 2286.1,
+          "hopcount_avg": 2.3248,
+          "buffertime_avg": 1540.7013,
+          "abortion_recovery_rate": 0.013691462457486701,
+          "fisher_info_metric": 0.30354269319148147
+        }
+      ]
+    },
+    "SemInfoDTNRouter": {
+      "20": [
+        {
+          "created": 509.0,
+          "started": 98.0,
+          "relayed": 43.0,
+          "aborted": 55.0,
+          "dropped": 385.0,
+          "delivered": 38.0,
+          "delivery_prob": 0.0747,
+          "overhead_ratio": 0.1316,
+          "latency_avg": 1746.8421,
+          "latency_med": 1337.5,
+          "hopcount_avg": 1.0,
+          "buffertime_avg": 3099.0356,
+          "abortion_recovery_rate": 0.40860215053763443,
+          "fisher_info_metric": 0.24355653671822658
+        },
+        {
+          "created": 507.0,
+          "started": 109.0,
+          "relayed": 52.0,
+          "aborted": 57.0,
+          "dropped": 372.0,
+          "delivered": 49.0,
+          "delivery_prob": 0.0966,
+          "overhead_ratio": 0.0612,
+          "latency_avg": 2147.8837,
+          "latency_med": 1623.2,
+          "hopcount_avg": 1.0,
+          "buffertime_avg": 3298.443,
+          "abortion_recovery_rate": 0.46226415094339623,
+          "fisher_info_metric": 0.35671257303336845
+        }
+      ],
+      "50": [
+        {
+          "created": 511.0,
+          "started": 441.0,
+          "relayed": 197.0,
+          "aborted": 244.0,
+          "dropped": 319.0,
+          "delivered": 73.0,
+          "delivery_prob": 0.1429,
+          "overhead_ratio": 1.6986,
+          "latency_avg": 3689.9644,
+          "latency_med": 3041.0,
+          "hopcount_avg": 1.0822,
+          "buffertime_avg": 5949.7085,
+          "abortion_recovery_rate": 0.2302839116719243,
+          "fisher_info_metric": 0.3086469009028089
+        },
+        {
+          "created": 504.0,
+          "started": 409.0,
+          "relayed": 177.0,
+          "aborted": 232.0,
+          "dropped": 267.0,
+          "delivered": 90.0,
+          "delivery_prob": 0.1786,
+          "overhead_ratio": 0.9667,
+          "latency_avg": 3770.4867,
+          "latency_med": 3116.0,
+          "hopcount_avg": 1.1222,
+          "buffertime_avg": 6264.8101,
+          "abortion_recovery_rate": 0.2795031055900621,
+          "fisher_info_metric": 0.48058945824552307
+        }
+      ],
+      "100": [
+        {
+          "created": 510.0,
+          "started": 1391.0,
+          "relayed": 509.0,
+          "aborted": 881.0,
+          "dropped": 303.0,
+          "delivered": 84.0,
+          "delivery_prob": 0.1647,
+          "overhead_ratio": 5.0595,
+          "latency_avg": 5077.9571,
+          "latency_med": 5177.2,
+          "hopcount_avg": 1.4405,
+          "buffertime_avg": 6721.7904,
+          "abortion_recovery_rate": 0.08704663212435233,
+          "fisher_info_metric": 0.2611713074635752
+        },
+        {
+          "created": 505.0,
+          "started": 1521.0,
+          "relayed": 659.0,
+          "aborted": 862.0,
+          "dropped": 375.0,
+          "delivered": 107.0,
+          "delivery_prob": 0.2119,
+          "overhead_ratio": 5.1589,
+          "latency_avg": 4033.6822,
+          "latency_med": 3603.0,
+          "hopcount_avg": 1.3645,
+          "buffertime_avg": 6186.7533,
+          "abortion_recovery_rate": 0.11042311661506708,
+          "fisher_info_metric": 0.35208639208054104
+        }
+      ],
+      "200": [
+        {
+          "created": 509.0,
+          "started": 4540.0,
+          "relayed": 1735.0,
+          "aborted": 2805.0,
+          "dropped": 839.0,
+          "delivered": 108.0,
+          "delivery_prob": 0.2122,
+          "overhead_ratio": 15.0648,
+          "latency_avg": 3729.3954,
+          "latency_med": 3358.6,
+          "hopcount_avg": 1.5833,
+          "buffertime_avg": 5245.6194,
+          "abortion_recovery_rate": 0.037075180226570546,
+          "fisher_info_metric": 0.2635958188806072
+        },
+        {
+          "created": 505.0,
+          "started": 4984.0,
+          "relayed": 2111.0,
+          "aborted": 2873.0,
+          "dropped": 1050.0,
+          "delivered": 124.0,
+          "delivery_prob": 0.2455,
+          "overhead_ratio": 16.0242,
+          "latency_avg": 3773.2702,
+          "latency_med": 3301.1,
+          "hopcount_avg": 1.5726,
+          "buffertime_avg": 4900.4701,
+          "abortion_recovery_rate": 0.041374708041374705,
+          "fisher_info_metric": 0.30911697105276664
+        }
+      ]
+    },
+    "ARIARouter_new": {
+      "20": [
+        {
+          "created": 509.0,
+          "started": 218.0,
+          "relayed": 101.0,
+          "aborted": 117.0,
+          "dropped": 417.0,
+          "delivered": 45.0,
+          "delivery_prob": 0.0884,
+          "overhead_ratio": 1.2444,
+          "latency_avg": 2366.2644,
+          "latency_med": 1651.6,
+          "hopcount_avg": 1.2222,
+          "buffertime_avg": 2947.1561,
+          "abortion_recovery_rate": 0.2777777777777778,
+          "fisher_info_metric": 0.18715148507179274
+        },
+        {
+          "created": 507.0,
+          "started": 240.0,
+          "relayed": 114.0,
+          "aborted": 126.0,
+          "dropped": 424.0,
+          "delivered": 52.0,
+          "delivery_prob": 0.1026,
+          "overhead_ratio": 1.1923,
+          "latency_avg": 2351.2904,
+          "latency_med": 1750.0,
+          "hopcount_avg": 1.1154,
+          "buffertime_avg": 2942.0528,
+          "abortion_recovery_rate": 0.29213483146067415,
+          "fisher_info_metric": 0.22821461199048876
+        }
+      ],
+      "50": [
+        {
+          "created": 511.0,
+          "started": 1134.0,
+          "relayed": 472.0,
+          "aborted": 662.0,
+          "dropped": 566.0,
+          "delivered": 79.0,
+          "delivery_prob": 0.1546,
+          "overhead_ratio": 4.9747,
+          "latency_avg": 3770.319,
+          "latency_med": 3172.2,
+          "hopcount_avg": 1.5316,
+          "buffertime_avg": 3914.9631,
+          "abortion_recovery_rate": 0.10661268556005399,
+          "fisher_info_metric": 0.24303249578218578
+        },
+        {
+          "created": 504.0,
+          "started": 1198.0,
+          "relayed": 509.0,
+          "aborted": 689.0,
+          "dropped": 552.0,
+          "delivered": 96.0,
+          "delivery_prob": 0.1905,
+          "overhead_ratio": 4.3021,
+          "latency_avg": 3616.7021,
+          "latency_med": 2934.0,
+          "hopcount_avg": 1.5729,
+          "buffertime_avg": 4154.7812,
+          "abortion_recovery_rate": 0.12229299363057325,
+          "fisher_info_metric": 0.3266299883081634
+        }
+      ],
+      "100": [
+        {
+          "created": 510.0,
+          "started": 2611.0,
+          "relayed": 954.0,
+          "aborted": 1657.0,
+          "dropped": 643.0,
+          "delivered": 127.0,
+          "delivery_prob": 0.249,
+          "overhead_ratio": 6.5118,
+          "latency_avg": 4324.1299,
+          "latency_med": 4180.2,
+          "hopcount_avg": 2.1417,
+          "buffertime_avg": 4485.1364,
+          "abortion_recovery_rate": 0.07118834080717489,
+          "fisher_info_metric": 0.40051897949151316
+        },
+        {
+          "created": 505.0,
+          "started": 2235.0,
+          "relayed": 935.0,
+          "aborted": 1300.0,
+          "dropped": 596.0,
+          "delivered": 140.0,
+          "delivery_prob": 0.2772,
+          "overhead_ratio": 5.6786,
+          "latency_avg": 3934.1821,
+          "latency_med": 3683.8,
+          "hopcount_avg": 1.7357,
+          "buffertime_avg": 4944.0973,
+          "abortion_recovery_rate": 0.09722222222222222,
+          "fisher_info_metric": 0.47321131251736703
+        }
+      ],
+      "200": [
+        {
+          "created": 509.0,
+          "started": 3393.0,
+          "relayed": 1292.0,
+          "aborted": 2101.0,
+          "dropped": 484.0,
+          "delivered": 199.0,
+          "delivery_prob": 0.391,
+          "overhead_ratio": 5.4925,
+          "latency_avg": 3781.9894,
+          "latency_med": 3018.3,
+          "hopcount_avg": 2.0402,
+          "buffertime_avg": 6623.7564,
+          "abortion_recovery_rate": 0.08652173913043479,
+          "fisher_info_metric": 0.721663656567756
+        },
+        {
+          "created": 505.0,
+          "started": 3862.0,
+          "relayed": 1384.0,
+          "aborted": 2478.0,
+          "dropped": 498.0,
+          "delivered": 208.0,
+          "delivery_prob": 0.4119,
+          "overhead_ratio": 5.6538,
+          "latency_avg": 3467.6495,
+          "latency_med": 2799.3,
+          "hopcount_avg": 2.0962,
+          "buffertime_avg": 6880.8719,
+          "abortion_recovery_rate": 0.0774385703648548,
+          "fisher_info_metric": 0.7600568208869625
+        }
+      ]
+    },
+    "EpidemicRouter": {
+      "20": [
+        {
+          "created": 509.0,
+          "started": 456.0,
+          "relayed": 238.0,
+          "aborted": 218.0,
+          "dropped": 546.0,
+          "delivered": 44.0,
+          "delivery_prob": 0.0864,
+          "overhead_ratio": 4.4091,
+          "latency_avg": 2564.7273,
+          "latency_med": 1738.6,
+          "hopcount_avg": 1.4545,
+          "buffertime_avg": 2333.6022,
+          "abortion_recovery_rate": 0.16793893129770993,
+          "fisher_info_metric": 0.12235324330505323
+        },
+        {
+          "created": 507.0,
+          "started": 421.0,
+          "relayed": 224.0,
+          "aborted": 197.0,
+          "dropped": 531.0,
+          "delivered": 47.0,
+          "delivery_prob": 0.0927,
+          "overhead_ratio": 3.766,
+          "latency_avg": 2219.0277,
+          "latency_med": 1623.2,
+          "hopcount_avg": 1.234,
+          "buffertime_avg": 2453.7573,
+          "abortion_recovery_rate": 0.19262295081967212,
+          "fisher_info_metric": 0.1400973257772044
+        }
+      ],
+      "50": [
+        {
+          "created": 511.0,
+          "started": 2643.0,
+          "relayed": 1397.0,
+          "aborted": 1246.0,
+          "dropped": 1427.0,
+          "delivered": 73.0,
+          "delivery_prob": 0.1429,
+          "overhead_ratio": 18.137,
+          "latency_avg": 3569.2822,
+          "latency_med": 2886.7,
+          "hopcount_avg": 2.0685,
+          "buffertime_avg": 2088.8278,
+          "abortion_recovery_rate": 0.05534495830174375,
+          "fisher_info_metric": 0.15564511167970546
+        },
+        {
+          "created": 504.0,
+          "started": 2605.0,
+          "relayed": 1338.0,
+          "aborted": 1267.0,
+          "dropped": 1270.0,
+          "delivered": 103.0,
+          "delivery_prob": 0.2044,
+          "overhead_ratio": 11.9903,
+          "latency_avg": 4119.6175,
+          "latency_med": 3131.5,
+          "hopcount_avg": 2.0874,
+          "buffertime_avg": 2294.4769,
+          "abortion_recovery_rate": 0.07518248175182482,
+          "fisher_info_metric": 0.26634664740834946
+        }
+      ],
+      "100": [
+        {
+          "created": 510.0,
+          "started": 11845.0,
+          "relayed": 6719.0,
+          "aborted": 5124.0,
+          "dropped": 5869.0,
+          "delivered": 105.0,
+          "delivery_prob": 0.2059,
+          "overhead_ratio": 62.9905,
+          "latency_avg": 4319.4067,
+          "latency_med": 3575.3,
+          "hopcount_avg": 3.9714,
+          "buffertime_avg": 1791.6258,
+          "abortion_recovery_rate": 0.020080321285140562,
+          "fisher_info_metric": 0.1861313243353392
+        },
+        {
+          "created": 505.0,
+          "started": 10637.0,
+          "relayed": 5969.0,
+          "aborted": 4668.0,
+          "dropped": 5090.0,
+          "delivered": 122.0,
+          "delivery_prob": 0.2416,
+          "overhead_ratio": 47.9262,
+          "latency_avg": 3679.6262,
+          "latency_med": 3097.1,
+          "hopcount_avg": 3.5574,
+          "buffertime_avg": 1760.6808,
+          "abortion_recovery_rate": 0.02546972860125261,
+          "fisher_info_metric": 0.23774014683160455
+        }
+      ],
+      "200": [
+        {
+          "created": 509.0,
+          "started": 49412.0,
+          "relayed": 29215.0,
+          "aborted": 20190.0,
+          "dropped": 26881.0,
+          "delivered": 134.0,
+          "delivery_prob": 0.2633,
+          "overhead_ratio": 217.0224,
+          "latency_avg": 3532.9612,
+          "latency_med": 2961.5,
+          "hopcount_avg": 5.791,
+          "buffertime_avg": 1021.7972,
+          "abortion_recovery_rate": 0.006593190316866758,
+          "fisher_info_metric": 0.20229290671677963
+        },
+        {
+          "created": 505.0,
+          "started": 48597.0,
+          "relayed": 29054.0,
+          "aborted": 19530.0,
+          "dropped": 26670.0,
+          "delivered": 138.0,
+          "delivery_prob": 0.2733,
+          "overhead_ratio": 209.5362,
+          "latency_avg": 3052.6087,
+          "latency_med": 2338.8,
+          "hopcount_avg": 5.1522,
+          "buffertime_avg": 1067.0765,
+          "abortion_recovery_rate": 0.007016473459426479,
+          "fisher_info_metric": 0.21238810165702568
+        }
+      ]
+    },
+    "ProphetRouter": {
+      "20": [
+        {
+          "created": 509.0,
+          "started": 377.0,
+          "relayed": 196.0,
+          "aborted": 181.0,
+          "dropped": 509.0,
+          "delivered": 51.0,
+          "delivery_prob": 0.1002,
+          "overhead_ratio": 2.8431,
+          "latency_avg": 2200.2765,
+          "latency_med": 1617.2,
+          "hopcount_avg": 1.4118,
+          "buffertime_avg": 2463.2823,
+          "abortion_recovery_rate": 0.21982758620689655,
+          "fisher_info_metric": 0.16874146871771947
+        },
+        {
+          "created": 507.0,
+          "started": 369.0,
+          "relayed": 186.0,
+          "aborted": 183.0,
+          "dropped": 485.0,
+          "delivered": 54.0,
+          "delivery_prob": 0.1065,
+          "overhead_ratio": 2.4444,
+          "latency_avg": 2468.2722,
+          "latency_med": 1750.0,
+          "hopcount_avg": 1.1667,
+          "buffertime_avg": 2636.7627,
+          "abortion_recovery_rate": 0.22784810126582278,
+          "fisher_info_metric": 0.1908040849087911
+        }
+      ],
+      "50": [
+        {
+          "created": 511.0,
+          "started": 2243.0,
+          "relayed": 1161.0,
+          "aborted": 1082.0,
+          "dropped": 1201.0,
+          "delivered": 75.0,
+          "delivery_prob": 0.1468,
+          "overhead_ratio": 14.48,
+          "latency_avg": 3806.4653,
+          "latency_med": 2812.9,
+          "hopcount_avg": 1.7333,
+          "buffertime_avg": 2301.6731,
+          "abortion_recovery_rate": 0.06482281763180639,
+          "fisher_info_metric": 0.1700075802637067
+        },
+        {
+          "created": 504.0,
+          "started": 2164.0,
+          "relayed": 1052.0,
+          "aborted": 1112.0,
+          "dropped": 989.0,
+          "delivered": 97.0,
+          "delivery_prob": 0.1925,
+          "overhead_ratio": 9.8454,
+          "latency_avg": 4098.4351,
+          "latency_med": 3015.1,
+          "hopcount_avg": 1.7938,
+          "buffertime_avg": 2678.0117,
+          "abortion_recovery_rate": 0.08023159636062861,
+          "fisher_info_metric": 0.26083740824525287
+        }
+      ],
+      "100": [
+        {
+          "created": 510.0,
+          "started": 10088.0,
+          "relayed": 5576.0,
+          "aborted": 4510.0,
+          "dropped": 4776.0,
+          "delivered": 116.0,
+          "delivery_prob": 0.2275,
+          "overhead_ratio": 47.069,
+          "latency_avg": 4319.4276,
+          "latency_med": 4032.2,
+          "hopcount_avg": 2.9655,
+          "buffertime_avg": 1913.882,
+          "abortion_recovery_rate": 0.025075659316904454,
+          "fisher_info_metric": 0.2223425352088581
+        },
+        {
+          "created": 505.0,
+          "started": 9058.0,
+          "relayed": 4833.0,
+          "aborted": 4225.0,
+          "dropped": 4019.0,
+          "delivered": 124.0,
+          "delivery_prob": 0.2455,
+          "overhead_ratio": 37.9758,
+          "latency_avg": 4231.3782,
+          "latency_med": 4134.2,
+          "hopcount_avg": 2.6774,
+          "buffertime_avg": 2013.6526,
+          "abortion_recovery_rate": 0.028512301678546792,
+          "fisher_info_metric": 0.254206741534856
+        }
+      ],
+      "200": [
+        {
+          "created": 509.0,
+          "started": 39907.0,
+          "relayed": 22137.0,
+          "aborted": 17763.0,
+          "dropped": 20045.0,
+          "delivered": 155.0,
+          "delivery_prob": 0.3045,
+          "overhead_ratio": 141.8194,
+          "latency_avg": 3252.0871,
+          "latency_med": 2577.1,
+          "hopcount_avg": 3.6065,
+          "buffertime_avg": 1175.7086,
+          "abortion_recovery_rate": 0.00865051903114187,
+          "fisher_info_metric": 0.2579317770378695
+        },
+        {
+          "created": 505.0,
+          "started": 39615.0,
+          "relayed": 22382.0,
+          "aborted": 17223.0,
+          "dropped": 20207.0,
+          "delivered": 158.0,
+          "delivery_prob": 0.3129,
+          "overhead_ratio": 140.6582,
+          "latency_avg": 3000.8709,
+          "latency_med": 2283.1,
+          "hopcount_avg": 3.2722,
+          "buffertime_avg": 1216.9582,
+          "abortion_recovery_rate": 0.009090386053736839,
+          "fisher_info_metric": 0.2664117253279132
+        }
+      ]
+    },
+    "SprayAndWaitRouter": {
+      "20": [
+        {
+          "created": 509.0,
+          "started": 447.0,
+          "relayed": 234.0,
+          "aborted": 213.0,
+          "dropped": 550.0,
+          "delivered": 47.0,
+          "delivery_prob": 0.0923,
+          "overhead_ratio": 3.9787,
+          "latency_avg": 1804.0404,
+          "latency_med": 1375.1,
+          "hopcount_avg": 1.3617,
+          "buffertime_avg": 2329.7756,
+          "abortion_recovery_rate": 0.18076923076923077,
+          "fisher_info_metric": 0.1371549711303537
+        },
+        {
+          "created": 507.0,
+          "started": 418.0,
+          "relayed": 218.0,
+          "aborted": 200.0,
+          "dropped": 526.0,
+          "delivered": 49.0,
+          "delivery_prob": 0.0966,
+          "overhead_ratio": 3.449,
+          "latency_avg": 2312.849,
+          "latency_med": 1662.7,
+          "hopcount_avg": 1.3265,
+          "buffertime_avg": 2480.0424,
+          "abortion_recovery_rate": 0.19678714859437751,
+          "fisher_info_metric": 0.15160450623055335
+        }
+      ],
+      "50": [
+        {
+          "created": 511.0,
+          "started": 2293.0,
+          "relayed": 1133.0,
+          "aborted": 1160.0,
+          "dropped": 1175.0,
+          "delivered": 89.0,
+          "delivery_prob": 0.1742,
+          "overhead_ratio": 11.7303,
+          "latency_avg": 3136.4708,
+          "latency_med": 2533.0,
+          "hopcount_avg": 1.9888,
+          "buffertime_avg": 2456.5311,
+          "abortion_recovery_rate": 0.07125700560448359,
+          "fisher_info_metric": 0.22118232703843058
+        },
+        {
+          "created": 504.0,
+          "started": 2330.0,
+          "relayed": 1116.0,
+          "aborted": 1214.0,
+          "dropped": 1099.0,
+          "delivered": 110.0,
+          "delivery_prob": 0.2183,
+          "overhead_ratio": 9.1455,
+          "latency_avg": 3683.4482,
+          "latency_med": 2934.0,
+          "hopcount_avg": 1.9727,
+          "buffertime_avg": 2580.5774,
+          "abortion_recovery_rate": 0.08308157099697885,
+          "fisher_info_metric": 0.30994304035815995
+        }
+      ],
+      "100": [
+        {
+          "created": 510.0,
+          "started": 5342.0,
+          "relayed": 2400.0,
+          "aborted": 2941.0,
+          "dropped": 1889.0,
+          "delivered": 173.0,
+          "delivery_prob": 0.3392,
+          "overhead_ratio": 12.8728,
+          "latency_avg": 2869.8832,
+          "latency_med": 2509.0,
+          "hopcount_avg": 2.5029,
+          "buffertime_avg": 2829.837,
+          "abortion_recovery_rate": 0.05555555555555555,
+          "fisher_info_metric": 0.4820896036087684
+        },
+        {
+          "created": 505.0,
+          "started": 5248.0,
+          "relayed": 2356.0,
+          "aborted": 2892.0,
+          "dropped": 1875.0,
+          "delivered": 151.0,
+          "delivery_prob": 0.299,
+          "overhead_ratio": 14.6026,
+          "latency_avg": 2802.4934,
+          "latency_med": 2211.2,
+          "hopcount_avg": 2.2119,
+          "buffertime_avg": 2868.2186,
+          "abortion_recovery_rate": 0.04962208347025961,
+          "fisher_info_metric": 0.40084464353641425
+        }
+      ],
+      "200": [
+        {
+          "created": 509.0,
+          "started": 6772.0,
+          "relayed": 2640.0,
+          "aborted": 4132.0,
+          "dropped": 1619.0,
+          "delivered": 247.0,
+          "delivery_prob": 0.4853,
+          "overhead_ratio": 9.6883,
+          "latency_avg": 2784.5097,
+          "latency_med": 2449.9,
+          "hopcount_avg": 2.3563,
+          "buffertime_avg": 4729.3054,
+          "abortion_recovery_rate": 0.05640557204841288,
+          "fisher_info_metric": 0.7941668434079338
+        },
+        {
+          "created": 505.0,
+          "started": 6652.0,
+          "relayed": 2660.0,
+          "aborted": 3991.0,
+          "dropped": 1554.0,
+          "delivered": 264.0,
+          "delivery_prob": 0.5228,
+          "overhead_ratio": 9.0758,
+          "latency_avg": 2853.7542,
+          "latency_med": 2445.9,
+          "hopcount_avg": 2.3712,
+          "buffertime_avg": 5009.6971,
+          "abortion_recovery_rate": 0.06204465334900117,
+          "fisher_info_metric": 0.8812575387645918
+        }
+      ]
+    }
+  },
+  "statistical_tests": {
+    "friedman": {
+      "delivery_prob": {
+        "stat": 22.651685393258433,
+        "p_value": 0.0038414432791141298
+      },
+      "overhead_ratio": {
+        "stat": 23.644444444444446,
+        "p_value": 0.0026282726933432193
+      },
+      "latency_avg": {
+        "stat": 13.333333333333343,
+        "p_value": 0.1008837239308998
+      },
+      "hopcount_avg": {
+        "stat": 23.111111111111114,
+        "p_value": 0.0032244833432851154
+      }
+    },
+    "wilcoxon_vs_optimar": {
+      "CLECORouter": {
+        "delivery_prob": {
+          "w_stat": 2.0,
+          "p_value": 0.75
+        },
+        "overhead_ratio": {
+          "w_stat": 0.0,
+          "p_value": 0.25
+        },
+        "latency_avg": {
+          "w_stat": 2.0,
+          "p_value": 0.75
+        },
+        "hopcount_avg": {
+          "w_stat": 2.0,
+          "p_value": 0.75
+        }
+      },
+      "SemInfoDTNRouter": {
+        "delivery_prob": {
+          "w_stat": 0.0,
+          "p_value": 0.25
+        },
+        "overhead_ratio": {
+          "w_stat": 0.0,
+          "p_value": 0.25
+        },
+        "latency_avg": {
+          "w_stat": 3.0,
+          "p_value": 1.0
+        },
+        "hopcount_avg": {
+          "w_stat": 0.0,
+          "p_value": 0.25
+        }
+      }
+    },
+    "cliffs_delta": {
+      "CLECORouter": {
+        "delivery_prob": 0.3333333333333333,
+        "overhead_ratio": 1.0,
+        "latency_avg": -0.3333333333333333,
+        "hopcount_avg": 0.1111111111111111
+      },
+      "SemInfoDTNRouter": {
+        "delivery_prob": -1.0,
+        "overhead_ratio": 1.0,
+        "latency_avg": -0.1111111111111111,
+        "hopcount_avg": -1.0
+      }
+    },
+    "power_law": {
+      "CLECORouter": {
+        "b": 1.3926657159629845,
+        "a": 0.041408546355086895,
+        "r2": 0.9992006873625995
+      },
+      "SemInfoDTNRouter": {
+        "b": 2.2048883947572766,
+        "a": 0.00016892410350274632,
+        "r2": 0.9806851813960354
+      },
+      "ARIARouter_new": {
+        "b": 0.6628722802115283,
+        "a": 0.229559166552528,
+        "r2": 0.7496770302731229
+      },
+      "EpidemicRouter": {
+        "b": 1.7227763910397849,
+        "a": 0.020944341460449902,
+        "r2": 0.9940443568309517
+      },
+      "ProphetRouter": {
+        "b": 1.73304048645078,
+        "a": 0.014394957862395044,
+        "r2": 0.9997393025122097
+      },
+      "SprayAndWaitRouter": {
+        "b": 0.42741823561383396,
+        "a": 1.3948065423064928,
+        "r2": 0.5482702225007119
+      }
+    }
+  }
+}

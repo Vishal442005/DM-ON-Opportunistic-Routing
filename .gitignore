@@ -1,0 +1,56 @@
+# LaTeX and Research Paper Artifacts (EXCLUDED)
+*.pdf
+*.tex
+*.docx
+*.doc
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.bak
+
+# Python byte-code and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Java class files
+*.class
+*.jar
+
+# Simulator report dumps
+reports/
+*.dump
+
+# Operating System files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*~
