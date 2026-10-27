@@ -62,7 +62,26 @@ This repository provides the complete, production-grade implementation, simulati
 
 ---
 
-## 📁 Repository Structure
+## 🌟 2021–2025 Literature Synthesis & Advanced Implementations
+
+To ensure DM-ON remains at the frontier of contemporary networking research, the codebase integrates theoretical and architectural innovations from **10 recent (2021–2025) peer-reviewed and open-access publications** (detailed in [`analysis/STATE_OF_THE_ART_SYNTHESIS.md`](analysis/STATE_OF_THE_ART_SYNTHESIS.md) and cataloged in [`reference_papers/PAPERS_OVERVIEW.md`](reference_papers/PAPERS_OVERVIEW.md)):
+
+1. **Progressive Sliding-Window Fountain Streaming (`src/sliding_window_fountain.py`):**
+   * *Inspiration:* Cohen et al. (2022) & Wang et al. (2023).
+   * *Mechanism:* Replaces monolithic all-or-nothing transfers with 3-tier progressive sliding-window coding. Even if contacts terminate at 30% of nominal airtime, CLECO yields **68% utility**, whereas monolithic bundle protocols (RFC 5050/9171) suffer 100% loss (`plots/plot_progressive_yield.png`).
+2. **Dual-Timescale Lyapunov Drift-Plus-Penalty Scheduling (`src/lyapunov_semantic_scheduler.py`):**
+   * *Inspiration:* Hu et al. (2024), Long et al. (2024), Han et al. (2025).
+   * *Mechanism:* Decouples long-term battery conservation via virtual energy queues $Z(t)$ from fast-timescale Sherman-Morrison rank-1 FIM bundle selection, confirming $[O(1/V), O(V)]$ Pareto bounds (`plots/plot_lyapunov_pareto_front.png`).
+3. **Cramér-Rao Lower Bound (CRLB) Verification Engine (`src/crlb_fim_estimator.py`):**
+   * *Inspiration:* Han et al. (2025).
+   * *Mechanism:* Proves that SemInfo-DTN's $D$-optimality objective directly minimizes the remote state estimation Mean Squared Error ($\text{Tr}(\mathbf{M}_t^{-1})$) faster than FIFO, TTL, or PRoPHET (`plots/plot_crlb_mse_convergence.png`).
+4. **Fine-Grained 4-State Hardware Energy Accounting (`src/energy_model_accounting.py`):**
+   * *Inspiration:* Shah et al. (2024).
+   * *Mechanism:* Empirical power tracking across $P_{\text{idle}}, P_{\text{scan}}, P_{\text{tx}}, P_{\text{rx}}$ reporting Joules per delivered bundle and battery longevity projections.
+5. **6-Axis State-of-the-Art Benchmark Radar (`plots/plot_state_of_art_radar.png`):**
+   * Synthesizes Delivery Probability, Airtime Utilization, Energy Efficiency, Buffer Drop Resilience, Overhead Ratio, and Semantic Value Yield across all protocol classes.
+
+---
 
 ```
 .
@@ -72,6 +91,10 @@ This repository provides the complete, production-grade implementation, simulati
 ├── .gitignore                             # Git exclusion rules
 │
 ├── src/                                   # Source code
+│   ├── sliding_window_fountain.py         # Progressive 3-Tier Sliding-Window Fountain Codec (Cohen et al. 2022)
+│   ├── lyapunov_semantic_scheduler.py     # Dual-Timescale Lyapunov DPP Scheduler (Hu et al. 2024 / Han et al. 2025)
+│   ├── crlb_fim_estimator.py              # Cramér-Rao Lower Bound & FIM Verification (Han et al. 2025)
+│   ├── energy_model_accounting.py         # 4-State Empirical Energy Tracking Model (Shah et al. 2024)
 │   ├── the-one/                           # Macro-Scale Routing (The ONE Simulator)
 │   │   ├── routing/
 │   │   │   ├── CLECORouter.java           # Modal A: Cross-Layer Erasure-Coded Router
@@ -95,17 +118,28 @@ This repository provides the complete, production-grade implementation, simulati
 │   ├── real_experiment_results.json       # Full 75 macro-scale simulation dataset
 │   ├── ns3_experiment_results.csv         # Full 20 NS-3 physical-layer simulation dataset
 │   ├── stats_results.json                 # Non-parametric Friedman ANOVA & tests
+│   ├── progressive_utility_results.json   # Truncated contact window yield curves
+│   ├── lyapunov_tradeoff_results.json     # Lyapunov [O(1/V), O(V)] Pareto sweep
+│   ├── crlb_estimation_results.json       # Remote state estimation MSE trajectories
 │   └── traces/
 │       └── README_TRACES.md               # CRAWDAD INFOCOM 2006 trace verification
 │
 ├── analysis/                              # Codecs, statistics, and analysis scripts
+│   ├── STATE_OF_THE_ART_SYNTHESIS.md      # Synthesis of 10 Recent (2021-2025) Papers & DM-ON Mapping
 │   ├── analyze_results.py                 # Statistical analysis pipeline
 │   ├── analyze_40seeds_comprehensive.py   # Multi-seed metric parsing & plotting
 │   ├── gradlt_codec.py                    # Rateless fountain codec implementation
 │   ├── verify_codecs.py                   # Unit tests for fountain encoding/decoding
 │   └── lt_experiment.py                   # Peeling decoder performance benchmarks
 │
+├── reference_papers/                      # State-of-the-Art Literature Catalog (2021-2025)
+│   └── PAPERS_OVERVIEW.md                 # 10 Papers Detailed Index, DOIs & Alignment
+│
 ├── plots/                                 # 300 DPI Publication-Grade Visualizations
+│   ├── plot_progressive_yield.png         # Progressive Information Yield vs Contact Airtime
+│   ├── plot_lyapunov_pareto_front.png     # Lyapunov Drift-Plus-Penalty Pareto Trade-off Front
+│   ├── plot_crlb_mse_convergence.png      # CRLB / Remote State Estimation MSE Convergence
+│   ├── plot_state_of_art_radar.png        # 6-Axis State-of-the-Art Opportunistic Benchmark
 │   ├── fig1_infocom_pareto_efficiency.png # Pareto efficiency frontier (INFOCOM 2006)
 │   ├── fig2_scalability_power_law.png     # Power-law overhead scaling exponents
 │   ├── fig3_novel_modals_breakdown.png    # Abortion resilience & Fisher metric breakdown
@@ -115,6 +149,10 @@ This repository provides the complete, production-grade implementation, simulati
 │   └── optima_r_corrected_flowchart.png   # Architectural execution flow
 │
 └── scripts/                               # Automation pipelines
+    ├── run_progressive_utility_experiment.py # Evaluates partial yield under contact cuts
+    ├── run_lyapunov_tradeoff_experiment.py # Sweeps Lyapunov control parameter V
+    ├── run_crlb_evaluation.py             # Evaluates Kalman/FIM state estimation error
+    ├── generate_state_of_art_plots.py     # Generates 4 publication comparison figures
     ├── setup_environment.sh               # Dependency verification
     ├── run_the_one_simulations.sh         # Macro simulation harness
     ├── run_ns3_simulations.sh             # Micro NS-3 harness
