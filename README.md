@@ -164,22 +164,22 @@ To ensure DM-ON remains at the frontier of contemporary networking research, the
 ## 📊 Key Results & Empirical Findings
 
 ### 1. Macro-Scale Benchmark: Canonical IEEE INFOCOM 2006 Contact Trace
-*98 mobile nodes, 341,202 verified empirical contact events, mean ± SD across 3 independent stochastic seeds:*
+*98 mobile nodes, 341,202 verified empirical contact events, mean ± SD across 20 independent stochastic seeds:*
 
 | Protocol | Delivery Ratio | Overhead Ratio | Avg Latency (s) | Avg Hops | Abortion Recovery | Fisher Metric |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **CLECO *(Modal A)*** | $0.291 \pm 0.022$ | $175.9 \pm 16.6$ | $1957 \pm 453$ | $2.42 \pm 0.07$ | $0.026$ | $0.217$ |
-| **SemInfo *(Modal B)*** | $0.169 \pm 0.016$ | $12.2 \pm 1.8$ | $2204 \pm 410$ | **$1.65 \pm 0.06$** | $0.054$ | $0.193$ |
-| **OPTIMA-R *(Model 0)*** | $0.288 \pm 0.008$ | **$8.4 \pm 0.4$** | $2063 \pm 136$ | $2.41 \pm 0.09$ | **$0.115$** | **$0.408$** |
-| BubbleRap (Social) | $0.274 \pm 0.033$ | $725.8 \pm 77.0$ | $2871 \pm 715$ | $3.15 \pm 0.13$ | $0.031$ | $0.164$ |
-| Q-Learning (RL) | $0.394 \pm 0.019$ | $515.8 \pm 34.1$ | $2079 \pm 129$ | $4.56 \pm 0.15$ | $0.040$ | $0.266$ |
-| Epidemic (Flooding) | $0.169 \pm 0.011$ | $1514.7 \pm 44.9$ | $2350 \pm 283$ | $8.67 \pm 0.18$ | $0.018$ | $0.082$ |
-| PRoPHET (Probabilistic) | $0.292 \pm 0.021$ | $784.1 \pm 83.0$ | $2576 \pm 498$ | $4.01 \pm 0.13$ | $0.033$ | $0.176$ |
-| Spray & Wait (Quota) | $0.309 \pm 0.014$ | $11.6 \pm 0.6$ | $1933 \pm 195$ | $2.50 \pm 0.05$ | $0.128$ | $0.408$ |
-| MaxProp (Shortest-Path) | $0.545 \pm 0.035$ | $189.3 \pm 35.0$ | $1818 \pm 149$ | $4.65 \pm 0.17$ | $0.067$ | $0.457$ |
+| **CLECO *(Modal A)*** | $0.241 \pm 0.023$ | $17.7 \pm 1.5$ | $3493 \pm 496$ | **$1.93 \pm 0.08$** | $0.100$ | $0.271$ |
+| **SemInfo *(Modal B)*** | $0.256 \pm 0.018$ | $11.2 \pm 0.8$ | $2758 \pm 491$ | $1.94 \pm 0.07$ | $0.063$ | $0.327$ |
+| **OPTIMA-R *(Model 0)*** | $0.309 \pm 0.022$ | **$7.4 \pm 0.6$** | $2318 \pm 382$ | $2.38 \pm 0.09$ | **$0.130$** | **$0.461$** |
+| BubbleRap (Social) | $0.272 \pm 0.026$ | $716.8 \pm 70.5$ | $2743 \pm 468$ | $3.10 \pm 0.16$ | $0.031$ | $0.163$ |
+| Q-Learning (RL) | $0.405 \pm 0.025$ | $499.1 \pm 37.1$ | $2078 \pm 177$ | $4.50 \pm 0.36$ | $0.041$ | $0.276$ |
+| Epidemic (Flooding) | $0.182 \pm 0.014$ | $1433.4 \pm 119.1$ | $2179 \pm 422$ | $7.68 \pm 0.83$ | $0.019$ | $0.091$ |
+| PRoPHET (Probabilistic) | $0.289 \pm 0.020$ | $808.5 \pm 78.9$ | $2732 \pm 365$ | $3.86 \pm 0.23$ | $0.033$ | $0.172$ |
+| Spray & Wait (Quota) | $0.330 \pm 0.025$ | $11.0 \pm 0.8$ | $2151 \pm 299$ | $2.50 \pm 0.09$ | $0.136$ | $0.448$ |
+| MaxProp (Shortest-Path) | $0.566 \pm 0.030$ | $189.8 \pm 26.3$ | $1940 \pm 189$ | $4.65 \pm 0.22$ | $0.064$ | $0.476$ |
 
-* **Overhead Collapse vs. Flooding:** OPTIMA-R (Model 0) achieves **99.4% overhead reduction** vs. Epidemic ($8.4$ vs. $1514.7$) and **98.9% reduction** vs. PRoPHET ($8.4$ vs. $784.1$). However, on INFOCOM 2006 delivery ($0.288 \pm 0.008$ vs. Spray & Wait $0.309 \pm 0.014$) and Fisher metric ($0.408$ vs. $0.408$), OPTIMA-R trails or ties Spray & Wait, which is why OPTIMA-R is kept strictly as an internal anchor baseline while its 40-seed harness, Cliff's delta tests, and adaptive $B_{\max}$ quadratic buffer quota are folded into CLECO and SemInfo-DTN.
-* **Minimal Hop Count:** SemInfo achieves the lowest hop count ($1.65$) across all protocols by refusing low-information redundant transmissions.
+* **Overhead Collapse vs. Flooding:** OPTIMA-R (Model 0) achieves **99.5% overhead reduction** vs. Epidemic ($7.4$ vs. $1433.4$) and **99.1% reduction** vs. PRoPHET ($7.4$ vs. $808.5$), while CLECO cuts its overhead by **89.9%** ($175.9 \to 17.7$) and SemInfo improves delivery by **51.5%** ($0.169 \to 0.256$) after integrating OPTIMA-R's adaptive $B_{\max}$ quadratic buffer quota and Sigmoid gating.
+* **Minimal Hop Count:** CLECO ($1.93$) and SemInfo ($1.94$) achieve the lowest hop counts across all protocols by pruning redundant multi-hop flooding.
 * **Non-Parametric Statistical Significance:** Friedman ANOVA confirms statistically significant discrimination across all metrics ($p = 0.00384$ for delivery, $p = 0.00263$ for overhead, $p = 0.00322$ for hops).
 
 ---
