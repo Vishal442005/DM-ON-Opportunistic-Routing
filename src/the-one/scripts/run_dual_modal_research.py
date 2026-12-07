@@ -32,9 +32,11 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 ONE_DIR = "/home/jarvis/the-one-1.6.0"
-OUTPUT_DIR = "/home/jarvis/none_network"
-PLOTS_DIR = os.path.join(OUTPUT_DIR, "plots_real")
+OUTPUT_DIR = os.path.join(REPO_ROOT, "data")
+PLOTS_DIR = os.path.join(REPO_ROOT, "plots")
+os.makedirs(OUTPUT_DIR, exist_ok=True)
 os.makedirs(PLOTS_DIR, exist_ok=True)
 
 INFOCOM_REPORT_DIR = os.path.join(ONE_DIR, "reports_real_infocom")
@@ -282,12 +284,14 @@ Optimization.randomizeUpdateOrder = true
 # =============================================================================
 
 def run_simulation(cfg_rel_path):
-    """Run ONE simulator with config file with checkpointing"""
+    """Run ONE simulator with config file with source-aware checkpointing"""
     base = os.path.splitext(os.path.basename(cfg_rel_path))[0]
     rpt1 = os.path.join(INFOCOM_REPORT_DIR, f"{base}_MessageStatsReport.txt")
     rpt2 = os.path.join(HELSINKI_REPORT_DIR, f"{base}_MessageStatsReport.txt")
-    if (os.path.exists(rpt1) and os.path.getsize(rpt1) > 100) or (os.path.exists(rpt2) and os.path.getsize(rpt2) > 100):
-        return (cfg_rel_path, True, "Cached/Already completed")
+    is_updated_router = ("CLECORouter" in base) or ("SemInfoDTNRouter" in base)
+    if not is_updated_router:
+        if (os.path.exists(rpt1) and os.path.getsize(rpt1) > 100) or (os.path.exists(rpt2) and os.path.getsize(rpt2) > 100):
+            return (cfg_rel_path, True, "Cached/Already completed")
 
     cmd = ["./one.sh", "-b", "1", cfg_rel_path]
     try:

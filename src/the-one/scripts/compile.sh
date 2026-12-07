@@ -3,7 +3,11 @@
 #  Compile ONE Simulator with Java 11 compatibility
 # ====================================================================
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ONE_DIR="/home/jarvis/the-one-1.6.0"
+
+echo "[0/4] Syncing updated router sources into $ONE_DIR/routing/..."
+cp -f "$SCRIPT_DIR/../routing/"*.java "$ONE_DIR/routing/"
 cd "$ONE_DIR"
 
 echo "===================================================================="

@@ -14,22 +14,30 @@
 """
 
 import subprocess
+import shutil
 import os
 import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 NS3_DIR = "/home/jarvis/ns-3-dev"
-CSV_PATH = "/home/jarvis/none_network/ns3_experiment_results.csv"
-PLOTS_DIR = "/home/jarvis/none_network/plots_real"
+SRC_CC = os.path.join(os.path.dirname(__file__), "scratch", "dtn-crosslayer-wifi.cc")
+DST_CC = os.path.join(NS3_DIR, "scratch", "dtn-crosslayer-wifi.cc")
+if os.path.exists(SRC_CC) and os.path.exists(os.path.dirname(DST_CC)):
+    shutil.copy2(SRC_CC, DST_CC)
+    print(f"[SYNC] Copied {SRC_CC} -> {DST_CC}")
+
+CSV_PATH = os.path.join(REPO_ROOT, "data", "ns3_experiment_results.csv")
+PLOTS_DIR = os.path.join(REPO_ROOT, "plots")
 os.makedirs(PLOTS_DIR, exist_ok=True)
 
 # Remove old CSV if exists
 if os.path.exists(CSV_PATH):
     os.remove(CSV_PATH)
 
-PROTOCOLS = ["CLECO", "SemInfo", "OPTIMA-R", "Monolithic"]
+PROTOCOLS = ["CLECO", "SemInfo", "OPTIMA-R", "RFC9171_ReactiveFrag", "RLNC", "Monolithic"]
 SPEEDS = [20, 30, 40, 50, 60]
 
 print("=" * 70)
@@ -59,10 +67,12 @@ df = pd.read_csv(CSV_PATH)
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5))
 
 colors = {
-    "CLECO": "#0072B2",      # Deep Blue
-    "SemInfo": "#D55E00",    # Vermilion
-    "OPTIMA-R": "#009E73",  # Green
-    "Monolithic": "#999999" # Gray
+    "CLECO": "#0072B2",                # Deep Blue
+    "SemInfo": "#D55E00",              # Vermilion
+    "OPTIMA-R": "#009E73",             # Green
+    "RFC9171_ReactiveFrag": "#CC79A7", # Purple
+    "RLNC": "#E69F00",                 # Amber
+    "Monolithic": "#999999"            # Gray
 }
 
 # Subplot 1: Vehicle Speed vs. Tier-1 Critical Packet Recovery Ratio
