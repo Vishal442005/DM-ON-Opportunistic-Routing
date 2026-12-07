@@ -12,6 +12,10 @@
  * 3. Multi-Mule Cooperative Symbol Reconciliation (CSR):
  *    - Eliminates transfer abortion waste: partially received symbols are preserved across breaks
  *    - Complementary reconciliation: when meeting a subsequent carrier, only delta symbols are transferred
+ * 4. OPTIMA-R Buffer Quota & Sigmoid Gating Integration (Internal Baseline Reuse):
+ *    - Sigmoid temporal encounter gating with online EWMA contact-scale tau_u(t)
+ *    - Log-density adaptive ceiling B_max(N_deg) = clip(floor(2*log2(1+N_deg)), 4, 10)
+ *    - Quadratic buffer slack phi(|buf|) = 1 - (|buf|/|cap|)^2 & receiver-bounded C_transfer
  */
 
 package routing;
@@ -22,6 +26,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -62,6 +67,13 @@ public class CLECORouter extends ActiveRouter {
 
     private static final double P_INIT = 0.75;
     private static final double GAMMA_AGING = 0.98;
+    private static final double SIGMOID_K = 10.0;
+    private static final double ALPHA_TAU = 0.05;
+    private static final double WINDOW_TW = 1800.0;
+
+    private double tauU = 300.0;
+    private Map<DTNHost, Double> lastContactTime;
+    private Map<DTNHost, Double> recentEncounters;
 
     public CLECORouter(Settings s) {
         super(s);
@@ -75,6 +87,8 @@ public class CLECORouter extends ActiveRouter {
         this.contactStartTime = new HashMap<>();
         this.partialSymbolStore = new HashMap<>();
         this.deliveryPreds = new HashMap<>();
+        this.lastContactTime = new HashMap<>();
+        this.recentEncounters = new HashMap<>();
         this.lastAgeTime = 0.0;
     }
 
@@ -89,6 +103,8 @@ public class CLECORouter extends ActiveRouter {
         this.contactStartTime = new HashMap<>();
         this.partialSymbolStore = new HashMap<>();
         this.deliveryPreds = new HashMap<>();
+        this.lastContactTime = new HashMap<>();
+        this.recentEncounters = new HashMap<>();
         this.lastAgeTime = r.lastAgeTime;
     }
 
@@ -100,10 +116,19 @@ public class CLECORouter extends ActiveRouter {
 
         if (con.isUp()) {
             contactStartTime.put(other, now);
-            // Bayesian direct encounter update
+            recentEncounters.put(other, now);
+            // Sigmoid-gated direct encounter update + online EWMA tau_u(t)
             agePreds();
+            Double tLast = lastContactTime.put(other, now);
+            double gate = 1.0;
+            if (tLast != null) {
+                double dt = now - tLast;
+                gate = 1.0 / (1.0 + Math.exp(-SIGMOID_K * (dt - tauU) / Math.max(1.0, tauU)));
+                double dtValid = Math.max(1.0, Math.min(7200.0, dt));
+                tauU = (1.0 - ALPHA_TAU) * tauU + ALPHA_TAU * dtValid;
+            }
             double oldP = deliveryPreds.getOrDefault(other, 0.0);
-            deliveryPreds.put(other, oldP + (1.0 - oldP) * P_INIT);
+            deliveryPreds.put(other, oldP + (1.0 - oldP) * gate * P_INIT);
 
             // Transitivity update
             if (other.getRouter() instanceof CLECORouter) {
@@ -139,9 +164,34 @@ public class CLECORouter extends ActiveRouter {
 
     public double getPredFor(DTNHost host) {
         agePreds();
-        double p = deliveryPreds.getOrDefault(host, 0.0);
-        // Sigmoid calibration
-        return 1.0 / (1.0 + Math.exp(-10.0 * (p - 0.5)));
+        return deliveryPreds.getOrDefault(host, 0.0);
+    }
+
+    /**
+     * Sliding-window neighborhood degree N_deg(u) over T_W = 1800 s and
+     * log-density adaptive quota ceiling B_max(N_deg) in [4, 10].
+     */
+    public int getAdaptiveBMax() {
+        double now = SimClock.getTime();
+        Iterator<Map.Entry<DTNHost, Double>> it = recentEncounters.entrySet().iterator();
+        while (it.hasNext()) {
+            if (now - it.next().getValue() > WINDOW_TW) {
+                it.remove();
+            }
+        }
+        int nDeg = Math.max(recentEncounters.size(), getConnections().size());
+        int bMax = (int) Math.floor(2.0 * (Math.log(1.0 + nDeg) / Math.log(2.0)));
+        return Math.max(4, Math.min(10, bMax));
+    }
+
+    /**
+     * Concave-downward quadratic buffer slack phi(|buf|) = 1 - (|buf|/|cap|)^2.
+     */
+    public double getQuadraticBufferSlack() {
+        if (getBufferSize() <= 0) return 0.5;
+        double occ = 1.0 - ((double) getFreeBufferSize() / (double) getBufferSize());
+        occ = Math.max(0.0, Math.min(1.0, occ));
+        return Math.max(0.0, 1.0 - occ * occ);
     }
 
     public int getReceivedSymbolCount(String msgId) {
@@ -195,10 +245,15 @@ public class CLECORouter extends ActiveRouter {
             for (Message m : msgCollection) {
                 if (otherRouter.hasMessage(m.getId())) continue;
 
-                // Check adaptive copy budget
+                // Check adaptive copy budget and receiver quadratic buffer slack
                 Integer copies = (Integer) m.getProperty(CLECO_COPIES_PROP);
-                if (copies != null && copies <= 1 && m.getTo() != other) {
+                if (copies != null && copies <= 1 && !other.equals(m.getTo())) {
                     continue;
+                }
+                if (copies != null && !other.equals(m.getTo())) {
+                    int cTransfer = Math.min((int) Math.ceil(copies / 2.0),
+                        (int) Math.floor(otherRouter.getAdaptiveBMax() * otherRouter.getQuadraticBufferSlack()));
+                    if (cTransfer < 1) continue;
                 }
 
                 double myP = getPredFor(m.getTo());
@@ -230,13 +285,10 @@ public class CLECORouter extends ActiveRouter {
         makeRoomForNewMessage(msg.getSize());
         msg.setTtl(this.msgTtl);
 
-        // Adaptive copy budget: scale with buffer availability and contact density
-        double bufferFreeRatio = (getBufferSize() > 0) ? (getFreeBufferSize() / getBufferSize()) : 0.5;
-        int dynamicMax = maxCopies;
-        if (getConnections().size() <= 2 && bufferFreeRatio > 0.7) {
-            dynamicMax = (int) Math.round(maxCopies * 1.5); // Boost in sparse conditions
-        }
-        int budget = (int) Math.max(2, Math.floor(dynamicMax * bufferFreeRatio));
+        // OPTIMA-R log-density B_max + concave-downward quadratic buffer slack
+        int bMax = getAdaptiveBMax();
+        double phi = getQuadraticBufferSlack();
+        int budget = (int) Math.max(1, Math.floor(bMax * phi));
         msg.addProperty(CLECO_COPIES_PROP, budget);
 
         addToMessages(msg, true);
@@ -252,8 +304,9 @@ public class CLECORouter extends ActiveRouter {
             msg.addProperty(CLECO_COPIES_PROP, 1);
             return msg;
         }
-        int receiverCopies = (int) Math.ceil(nrofCopies / 2.0);
-        msg.updateProperty(CLECO_COPIES_PROP, receiverCopies);
+        int cTransfer = Math.min((int) Math.ceil(nrofCopies / 2.0),
+            (int) Math.floor(getAdaptiveBMax() * getQuadraticBufferSlack()));
+        msg.updateProperty(CLECO_COPIES_PROP, Math.max(1, cTransfer));
         return msg;
     }
 
@@ -284,10 +337,13 @@ public class CLECORouter extends ActiveRouter {
             otherRouter.addReceivedSymbols(msg, totalK);
         }
 
-        // Decrement copy budget
+        // Token-conserving custodian decrement: C_u <- C_u - C_transfer
         Integer copies = (Integer) msg.getProperty(CLECO_COPIES_PROP);
-        if (copies != null) {
-            msg.updateProperty(CLECO_COPIES_PROP, copies / 2);
+        if (copies != null && other.getRouter() instanceof CLECORouter) {
+            CLECORouter otherRouter = (CLECORouter) other.getRouter();
+            int cTransfer = Math.min((int) Math.ceil(copies / 2.0),
+                (int) Math.floor(otherRouter.getAdaptiveBMax() * otherRouter.getQuadraticBufferSlack()));
+            msg.updateProperty(CLECO_COPIES_PROP, Math.max(1, copies - cTransfer));
         }
     }
 

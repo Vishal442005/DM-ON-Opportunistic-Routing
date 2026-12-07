@@ -13,6 +13,10 @@
  *    - Provably guarantees bounded buffer queues and battery survival
  * 3. Bloom-Filter Subspace Redundancy Gossip:
  *    - Prunes duplicate sensory subspace coverage across parallel paths
+ * 4. OPTIMA-R Buffer Quota & Sigmoid Gating Integration (Internal Baseline Reuse):
+ *    - Sigmoid temporal encounter gating with online EWMA contact-scale tau_u(t)
+ *    - Log-density adaptive ceiling B_max(N_deg) = clip(floor(2*log2(1+N_deg)), 4, 10)
+ *    - Quadratic buffer slack phi(|buf|) = 1 - (|buf|/|cap|)^2 & receiver-bounded C_transfer
  */
 
 package routing;
@@ -22,6 +26,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -63,6 +68,13 @@ public class SemInfoDTNRouter extends ActiveRouter {
 
     private static final double P_INIT = 0.75;
     private static final double GAMMA_AGING = 0.98;
+    private static final double SIGMOID_K = 10.0;
+    private static final double ALPHA_TAU = 0.05;
+    private static final double WINDOW_TW = 1800.0;
+
+    private double tauU = 300.0;
+    private Map<DTNHost, Double> lastContactTime;
+    private Map<DTNHost, Double> recentEncounters;
 
     public SemInfoDTNRouter(Settings s) {
         super(s);
@@ -79,6 +91,8 @@ public class SemInfoDTNRouter extends ActiveRouter {
         this.lastUpdateTime = 0.0;
         this.lastAgeTime = 0.0;
         this.deliveryPreds = new HashMap<>();
+        this.lastContactTime = new HashMap<>();
+        this.recentEncounters = new HashMap<>();
 
         initFisherMatrix();
     }
@@ -96,6 +110,8 @@ public class SemInfoDTNRouter extends ActiveRouter {
         this.lastUpdateTime = r.lastUpdateTime;
         this.lastAgeTime = r.lastAgeTime;
         this.deliveryPreds = new HashMap<>();
+        this.lastContactTime = new HashMap<>();
+        this.recentEncounters = new HashMap<>();
 
         initFisherMatrix();
     }
@@ -188,9 +204,19 @@ public class SemInfoDTNRouter extends ActiveRouter {
         super.changedConnection(con);
         DTNHost other = con.getOtherNode(getHost());
         if (con.isUp()) {
+            double now = SimClock.getTime();
+            recentEncounters.put(other, now);
             agePreds();
+            Double tLast = lastContactTime.put(other, now);
+            double gate = 1.0;
+            if (tLast != null) {
+                double dt = now - tLast;
+                gate = 1.0 / (1.0 + Math.exp(-SIGMOID_K * (dt - tauU) / Math.max(1.0, tauU)));
+                double dtValid = Math.max(1.0, Math.min(7200.0, dt));
+                tauU = (1.0 - ALPHA_TAU) * tauU + ALPHA_TAU * dtValid;
+            }
             double oldP = deliveryPreds.getOrDefault(other, 0.0);
-            deliveryPreds.put(other, oldP + (1.0 - oldP) * P_INIT);
+            deliveryPreds.put(other, oldP + (1.0 - oldP) * gate * P_INIT);
         }
     }
 
@@ -207,8 +233,34 @@ public class SemInfoDTNRouter extends ActiveRouter {
 
     public double getPredFor(DTNHost host) {
         agePreds();
-        double p = deliveryPreds.getOrDefault(host, 0.0);
-        return 1.0 / (1.0 + Math.exp(-10.0 * (p - 0.5)));
+        return deliveryPreds.getOrDefault(host, 0.0);
+    }
+
+    /**
+     * Sliding-window neighborhood degree N_deg(u) over T_W = 1800 s and
+     * log-density adaptive quota ceiling B_max(N_deg) in [4, 10].
+     */
+    public int getAdaptiveBMax() {
+        double now = SimClock.getTime();
+        Iterator<Map.Entry<DTNHost, Double>> it = recentEncounters.entrySet().iterator();
+        while (it.hasNext()) {
+            if (now - it.next().getValue() > WINDOW_TW) {
+                it.remove();
+            }
+        }
+        int nDeg = Math.max(recentEncounters.size(), getConnections().size());
+        int bMax = (int) Math.floor(2.0 * (Math.log(1.0 + nDeg) / Math.log(2.0)));
+        return Math.max(4, Math.min(10, bMax));
+    }
+
+    /**
+     * Concave-downward quadratic buffer slack phi(|buf|) = 1 - (|buf|/|cap|)^2.
+     */
+    public double getQuadraticBufferSlack() {
+        if (getBufferSize() <= 0) return 0.5;
+        double occ = 1.0 - ((double) getFreeBufferSize() / (double) getBufferSize());
+        occ = Math.max(0.0, Math.min(1.0, occ));
+        return Math.max(0.0, 1.0 - occ * occ);
     }
 
     @Override
@@ -238,10 +290,15 @@ public class SemInfoDTNRouter extends ActiveRouter {
             for (Message m : msgCollection) {
                 if (otherRouter.hasMessage(m.getId())) continue;
 
-                // Enforce adaptive replication budget
+                // Enforce adaptive replication budget and receiver quadratic buffer slack
                 Integer copies = (Integer) m.getProperty(SEMINFO_COPIES_PROP);
                 if (copies != null && copies <= 1 && !other.equals(m.getTo())) {
                     continue;
+                }
+                if (copies != null && !other.equals(m.getTo())) {
+                    int cTransfer = Math.min((int) Math.ceil(copies / 2.0),
+                        (int) Math.floor(otherRouter.getAdaptiveBMax() * otherRouter.getQuadraticBufferSlack()));
+                    if (cTransfer < 1) continue;
                 }
 
                 double pDst = otherRouter.getPredFor(m.getTo());
@@ -277,10 +334,11 @@ public class SemInfoDTNRouter extends ActiveRouter {
         makeRoomForNewMessage(msg.getSize());
         msg.setTtl(this.msgTtl);
 
-        // Adaptive copy budget: scale with buffer free ratio and battery health
-        double freeRatio = (getBufferSize() > 0) ? (getFreeBufferSize() / getBufferSize()) : 0.5;
+        // OPTIMA-R log-density B_max + concave-downward quadratic buffer slack + battery health
+        int bMax = getAdaptiveBMax();
+        double phi = getQuadraticBufferSlack();
         double batteryRatio = currentBattery / maxBattery;
-        int budget = (int) Math.max(1, Math.floor(maxCopies * freeRatio * batteryRatio));
+        int budget = (int) Math.max(1, Math.floor(bMax * phi * batteryRatio));
         msg.addProperty(SEMINFO_COPIES_PROP, budget);
 
         addToMessages(msg, true);
@@ -298,8 +356,9 @@ public class SemInfoDTNRouter extends ActiveRouter {
             msg.addProperty(SEMINFO_COPIES_PROP, 1);
             return msg;
         }
-        int receiverCopies = (int) Math.ceil(nrofCopies / 2.0);
-        msg.updateProperty(SEMINFO_COPIES_PROP, receiverCopies);
+        int cTransfer = Math.min((int) Math.ceil(nrofCopies / 2.0),
+            (int) Math.floor(getAdaptiveBMax() * getQuadraticBufferSlack()));
+        msg.updateProperty(SEMINFO_COPIES_PROP, Math.max(1, cTransfer));
         return msg;
     }
 
@@ -311,15 +370,16 @@ public class SemInfoDTNRouter extends ActiveRouter {
         // Deduct transmission energy from battery
         currentBattery = Math.max(0.0, currentBattery - txEnergy);
 
-        // Decrement sender copy budget
-        Integer copies = (Integer) msg.getProperty(SEMINFO_COPIES_PROP);
-        if (copies != null) {
-            msg.updateProperty(SEMINFO_COPIES_PROP, copies / 2);
-        }
-
         DTNHost other = con.getOtherNode(getHost());
         if (other.getRouter() instanceof SemInfoDTNRouter) {
             SemInfoDTNRouter otherRouter = (SemInfoDTNRouter) other.getRouter();
+            // Token-conserving custodian decrement: C_u <- C_u - C_transfer
+            Integer copies = (Integer) msg.getProperty(SEMINFO_COPIES_PROP);
+            if (copies != null) {
+                int cTransfer = Math.min((int) Math.ceil(copies / 2.0),
+                    (int) Math.floor(otherRouter.getAdaptiveBMax() * otherRouter.getQuadraticBufferSlack()));
+                msg.updateProperty(SEMINFO_COPIES_PROP, Math.max(1, copies - cTransfer));
+            }
             otherRouter.updateFisherWith(msg);
         }
     }

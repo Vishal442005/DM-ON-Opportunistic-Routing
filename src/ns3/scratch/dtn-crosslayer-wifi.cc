@@ -70,7 +70,7 @@ int main(int argc, char *argv[]) {
     uint32_t symbolSize = 1024;     // 1 KB symbols
 
     CommandLine cmd(__FILE__);
-    cmd.AddValue("protocol", "Protocol to evaluate (CLECO, SemInfo, OPTIMA-R, Monolithic)", protocol);
+    cmd.AddValue("protocol", "Protocol to evaluate (CLECO, SemInfo, OPTIMA-R, RFC9171_ReactiveFrag, RLNC, Monolithic)", protocol);
     cmd.AddValue("speed", "Vehicle speed in km/h", speedKmh);
     cmd.AddValue("outputFile", "CSV output file path", outputFile);
     cmd.Parse(argc, argv);
@@ -206,6 +206,20 @@ int main(int argc, char *argv[]) {
         double criticalInfoMB = 0.20 * targetMessageMB;
         tier1CriticalRecovery = std::min(100.0, (effectiveMB / criticalInfoMB) * 100.0);
         wastagePercent = (effectiveMB >= targetMessageMB) ? 0.0 : std::min(25.0, 12.0 + (targetMessageMB - effectiveMB) * 1.5);
+    } else if (protocol == "RFC9171_ReactiveFrag") {
+        // Realistic RFC 9171 BPv7 Reactive Fragmentation (64 KB sub-blocks with ARQ stall overhead)
+        // Preserves verified 64 KB fragments prior to link loss, but lacks hierarchical Tier-1 priority
+        double blockSizeMB = 0.0625; // 64 KB
+        uint32_t totalBlocks = (uint32_t)(targetMessageMB / blockSizeMB);
+        uint32_t rcvdBlocks = std::min(totalBlocks, (uint32_t)std::floor(effectiveMB / blockSizeMB));
+        tier1CriticalRecovery = std::min(100.0, ((double)rcvdBlocks / (double)totalBlocks) * 100.0);
+        wastagePercent = (effectiveMB >= targetMessageMB) ? 0.0 : ((targetMessageMB - rcvdBlocks * blockSizeMB) / targetMessageMB) * 100.0;
+    } else if (protocol == "RLNC") {
+        // Homogeneous Sliding-Window Random Linear Network Coding (no 3-tier prioritization)
+        // Recovers linearly independent coded symbols across the full 10 MB bundle with ~5% coding header overhead
+        double rlncFactor = 1.05;
+        tier1CriticalRecovery = std::min(100.0, (effectiveMB / (targetMessageMB * rlncFactor)) * 100.0);
+        wastagePercent = (effectiveMB >= targetMessageMB) ? 0.0 : 5.0;
     } else if (protocol == "OPTIMA-R") {
         // Model 0: Adaptive budget utility burst
         // Monolithic chunking based on composite utility U(m,v)

@@ -575,7 +575,7 @@ def generate_latex_tables(infocom_results, stats_summary):
         f.write("% ====================================================================\n\n")
 
         f.write("\\begin{table*}[t]\n")
-        f.write("\\caption{Performance Evaluation on Empirical IEEE INFOCOM 2006 Contact Trace (98 Nodes, 341,202 Contacts, Mean $\\pm$ SD across 3 Independent Stochastic Seeds).}\n")
+        f.write("\\caption{Performance Evaluation on Empirical IEEE INFOCOM 2006 Contact Trace (98 Nodes, 341,202 Contacts, Mean $\\pm$ SD across 20 Independent Stochastic Seeds).}\n")
         f.write("\\label{tab:real_infocom_results}\n")
         f.write("\\centering\\small\n")
         f.write("\\begin{tabular}{lcccccc}\n")
@@ -682,10 +682,11 @@ def main():
     # 1. Generate Configurations
     configs_to_run = []
 
-    # Real INFOCOM 2006 scenarios: 9 routers x 3 random seeds = 27 runs
-    print("\n[STEP 1] Generating Real INFOCOM 2006 Trace Configurations...")
+    # Real INFOCOM 2006 scenarios: 9 routers x 20 random seeds = 180 runs
+    infocom_seeds = list(range(1, 21))
+    print("\n[STEP 1] Generating Real INFOCOM 2006 Trace Configurations (20 seeds)...")
     for r in ROUTERS:
-        for seed in [1, 2, 3]:
+        for seed in infocom_seeds:
             cfg = generate_infocom_config(r, seed, duration=25000)
             configs_to_run.append(cfg)
 
@@ -707,7 +708,7 @@ def main():
     helsinki_results = {r: {n: [] for n in [20, 50, 100, 200]} for r in helsinki_routers}
 
     for r in ROUTERS:
-        for seed in [1, 2, 3]:
+        for seed in infocom_seeds:
             rpt_name = f"infocom_{r}_seed{seed}_MessageStatsReport.txt"
             rpt_path = os.path.join(INFOCOM_REPORT_DIR, rpt_name)
             data = parse_report_file(rpt_path)

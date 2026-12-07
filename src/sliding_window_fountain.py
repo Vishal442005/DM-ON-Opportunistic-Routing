@@ -48,44 +48,57 @@ class SlidingWindowFountainCodec:
 
     def generate_symbol_stream(self, max_symbols: int) -> List[FountainSymbol]:
         """
-        Generates an ordered stream of encoded symbols prioritizing lower tiers first
-        using a Robust Soliton-inspired degree distribution adapted for sliding windows.
+        Generates an ordered hierarchical 3-tier stream of encoded symbols.
+        Uses a fixed per-tier schedule independent of max_symbols:
+          1. Tier-1 (Critical, 20% symbols, 60% weight) transmitted first (systematic + rateless).
+          2. Tier-2 (Primary, 40% symbols, 30% weight) transmitted second.
+          3. Tier-3 (Refinement, 40% symbols, 10% weight) transmitted third.
+          4. Excess symbols (> k_total) cycle across tiers for rateless erasure protection.
         """
         symbols = []
+        t1_budget = self.k1
+        t2_budget = self.k1 + self.k2
+        t3_budget = self.k_total
+
         for s_id in range(max_symbols):
-            # Prioritize tier 1 early in contact, transitioning to tier 2 then tier 3
-            progress = s_id / max_symbols
-            if progress < 0.25:
+            if s_id < t1_budget:
                 tier = 1
-            elif progress < 0.65:
-                tier = 2 if self.rng.rand() < 0.75 else 1
+                local_offset = s_id
+            elif s_id < t2_budget:
+                tier = 2
+                local_offset = s_id - t1_budget
+            elif s_id < t3_budget:
+                tier = 3
+                local_offset = s_id - t2_budget
             else:
-                tier = 3 if self.rng.rand() < 0.60 else (2 if self.rng.rand() < 0.70 else 1)
-                
+                # Rateless parity symbols cycling proportionally across tiers
+                rem = (s_id - t3_budget) % 5
+                tier = 1 if rem == 0 else (2 if rem in (1, 2) else 3)
+                local_offset = -1
+
             start_idx, end_idx = self.tier_slices[tier]
             tier_len = end_idx - start_idx
-            
-            # Robust degree selection
-            if tier_len == 1:
+
+            # Systematic head followed by low-degree sliding-window parity combinations
+            if 0 <= local_offset < tier_len:
                 deg = 1
+                neighbors = [start_idx + local_offset]
             else:
-                p_deg = [1.0 / d for d in range(1, tier_len + 1)]
-                p_deg = np.array(p_deg) / sum(p_deg)
-                deg = self.rng.choice(range(1, tier_len + 1), p=p_deg)
-                
-            neighbors = list(self.rng.choice(range(start_idx, end_idx), size=deg, replace=False))
+                deg = min(tier_len, int(self.rng.choice([1, 2, 3], p=[0.4, 0.4, 0.2])))
+                neighbors = list(self.rng.choice(range(start_idx, end_idx), size=deg, replace=False))
+
             symbols.append(FountainSymbol(s_id, tier, deg, neighbors, b"x" * self.symbol_size))
         return symbols
 
     def evaluate_partial_recovery(self, received_symbols: List[FountainSymbol]) -> Dict[str, float]:
         """
-        Simulates belief propagation / progressive Gaussian elimination decoding
-        and computes the resulting Information Yield Y(t).
+        Simulates belief propagation (peeling) followed by GF(2) Gaussian elimination
+        and computes the resulting progressive Information Yield Y(t).
         """
         decoded_symbols = set()
         tier_decoded = {1: 0, 2: 0, 3: 0}
-        
-        # Copy neighbors for active symbols to avoid modifying originals
+
+        # Step 1: Fast belief propagation (peeling)
         symbol_map = {}
         for s in received_symbols:
             symbol_map[s.symbol_id] = {
@@ -93,9 +106,9 @@ class SlidingWindowFountainCodec:
                 "degree": len(s.neighbors),
                 "neighbors": set(s.neighbors)
             }
-            
+
         singletons = [s_id for s_id, s_data in symbol_map.items() if len(s_data["neighbors"]) == 1]
-        
+
         while singletons:
             curr_id = singletons.pop(0)
             if curr_id not in symbol_map:
@@ -103,15 +116,10 @@ class SlidingWindowFountainCodec:
             s_data = symbol_map[curr_id]
             if len(s_data["neighbors"]) != 1:
                 continue
-                
+
             target_idx = next(iter(s_data["neighbors"]))
             if target_idx not in decoded_symbols:
                 decoded_symbols.add(target_idx)
-                for tier, (st, en) in self.tier_slices.items():
-                    if st <= target_idx < en:
-                        tier_decoded[tier] += 1
-                        
-                # Eliminate this target from other active symbols
                 for other_id, other_data in list(symbol_map.items()):
                     if target_idx in other_data["neighbors"]:
                         other_data["neighbors"].remove(target_idx)
@@ -120,10 +128,42 @@ class SlidingWindowFountainCodec:
                             singletons.append(other_id)
             del symbol_map[curr_id]
 
+        # Step 2: GF(2) Gaussian elimination on any remaining un-peeled equations
+        basis: Dict[int, int] = {}
+        for s_data in symbol_map.values():
+            if not s_data["neighbors"]:
+                continue
+            mask = 0
+            for idx in s_data["neighbors"]:
+                mask |= (1 << idx)
+            while mask:
+                pivot = mask.bit_length() - 1
+                if pivot in basis:
+                    mask ^= basis[pivot]
+                else:
+                    basis[pivot] = mask
+                    break
+
+        # Back-substitute to identify uniquely solvable source symbols in basis
+        pivots_sorted = sorted(basis.keys())
+        for p in pivots_sorted:
+            row = basis[p]
+            for q in pivots_sorted:
+                if q != p and ((row >> q) & 1):
+                    row ^= basis[q]
+            basis[p] = row
+            if row == (1 << p):
+                decoded_symbols.add(p)
+
+        for idx in decoded_symbols:
+            for tier, (st, en) in self.tier_slices.items():
+                if st <= idx < en:
+                    tier_decoded[tier] += 1
+
         # Compute tier completion percentages
-        t1_ratio = tier_decoded[1] / self.k1
-        t2_ratio = tier_decoded[2] / self.k2
-        t3_ratio = tier_decoded[3] / self.k3
+        t1_ratio = min(1.0, tier_decoded[1] / self.k1)
+        t2_ratio = min(1.0, tier_decoded[2] / self.k2)
+        t3_ratio = min(1.0, tier_decoded[3] / self.k3)
         
         # Cumulative progressive utility Y(t) in [0, 1]
         total_utility = (

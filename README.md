@@ -1,5 +1,5 @@
 # Dual-Modal Opportunistic Networking (DM-ON)
-### Cross-Layer Erasure-Coded and Information-Theoretic Routing with OPTIMA-R Benchmarks
+### Cross-Layer Erasure-Coded and Information-Theoretic Routing with OPTIMA-R Internal Anchor Baseline
 
 [![Language](https://img.shields.io/badge/Language-Java%2011%20%7C%20C%2B%2B17%20%7C%20Python%203.10-blue.svg)](#)
 [![Simulators](https://img.shields.io/badge/Simulators-The%20ONE%20v1.6.0%20%7C%20NS--3%20v3.40-orange.svg)](#)
@@ -16,9 +16,9 @@ Mobile Delay-Tolerant Networks (DTNs) and Opportunistic Networks (OppNets) opera
 2. **Physical/MAC Link Truncation:** Monolithic bundle transfers (RFC 5050 / RFC 9171) suffer total loss (100% airtime and energy waste) when fleeting vehicular contacts terminate prematurely under wireless fading.
 
 This repository provides the complete, production-grade implementation, simulation harnesses, empirical data, and analysis tools for the **Dual-Modal Opportunistic Networking (DM-ON)** architecture:
-* **Modal A (CLECO):** *Cross-Layer Erasure-Coded Opportunistic Routing* synthesizing Hierarchical 3-Tier Fountain Streaming ($H	ext{-}3FS$), kinematic contact horizon prediction, and Multi-Mule Cooperative Symbol Reconciliation ($CSR$).
-* **Modal B (SemInfo-DTN):** *Information-Theoretic Submodular Routing* formalizing bundle scheduling as Fisher Information Matrix (FIM) $D$-optimality maximization with online $\mathcal{O}(d^2)$ Sherman-Morrison rank-1 updates and Lyapunov Drift-Plus-Penalty (DPP) battery/queue co-optimization.
-* **Model 0 (OPTIMA-R):** Foundational anchor benchmark featuring Sigmoid-gated contact burst suppression and dynamic buffer-utilization copy budgeting ($B_{\max}$).
+* **Modal A (CLECO):** *Cross-Layer Erasure-Coded Opportunistic Routing* synthesizing Hierarchical 3-Tier Fountain Streaming ($H\text{-}3FS$), kinematic contact horizon prediction, Multi-Mule Cooperative Symbol Reconciliation ($CSR$), and OPTIMA-R's adaptive $B_{\max}$ quadratic buffer quota + Sigmoid encounter gating.
+* **Modal B (SemInfo-DTN):** *Information-Theoretic Submodular Routing* formalizing bundle scheduling as Fisher Information Matrix (FIM) $D$-optimality maximization with online $\mathcal{O}(d^2)$ Sherman-Morrison rank-1 updates, Lyapunov Drift-Plus-Penalty (DPP) battery/queue co-optimization, and OPTIMA-R's adaptive $B_{\max}$ quadratic buffer quota + Sigmoid encounter gating.
+* **Model 0 (OPTIMA-R — Internal Anchor Baseline):** *Opportunistic Protocol for Timely & Intelligent Message Allocation — Routing* (`ARIARouter_new.java`, refactored from the internal `ARIA` prototype). Retained strictly as an internal anchor baseline module (no standalone submission), contributing its 40-seed simulation harness, Cliff's delta statistical pipeline, Sigmoid-gated contact burst suppression, and log-density adaptive $B_{\max}$ quadratic buffer quota to CLECO and SemInfo-DTN.
 * **Micro-Scale Physical Layer Reality in NS-3:** Full C++ 802.11a 5.9 GHz OFDM cross-layer simulation under Nakagami-$m$ multipath fading and Doppler sweeps ($20$--$60$ km/h).
 
 ---
@@ -40,9 +40,9 @@ This repository provides the complete, production-grade implementation, simulati
                                           |
                                           v
 +-----------------------------------------------------------------------------------+
-|               MODEL 0: OPTIMA-R (Sigmoid-Adaptive Congestion Controller)          |
-|  * Sigmoid Encounter Filter: sigma_k(dt) = 1 / (1 + exp(-k(dt - tau)/tau))        |
-|  * Dynamic Buffer Quota: B_copies = max(1, floor(B_max * (1 - |buf| / |cap|)))    |
+|         MODEL 0: OPTIMA-R (Internal Anchor Baseline & Shared Quota/Gating)        |
+|  * Sigmoid Encounter Filter: sigma_k(dt) = 1 / (1 + exp(-k(dt - tau_u)/tau_u))    |
+|  * Adaptive Quadratic Quota: B_copies = max(1, floor(B_max(N_deg)*(1-(|buf|/|cap|)^2))) |
 +-----------------------------------------------------------------------------------+
                                           |
                                           v
@@ -99,7 +99,7 @@ To ensure DM-ON remains at the frontier of contemporary networking research, the
 │   │   ├── routing/
 │   │   │   ├── CLECORouter.java           # Modal A: Cross-Layer Erasure-Coded Router
 │   │   │   ├── SemInfoDTNRouter.java      # Modal B: Submodular Fisher Info Router
-│   │   │   ├── ARIARouter_new.java        # Model 0: OPTIMA-R Benchmark Router
+│   │   │   ├── ARIARouter_new.java        # Model 0: OPTIMA-R Internal Anchor Baseline (formerly ARIA)
 │   │   │   ├── BubbleRapRouter.java       # Social Community Detection Baseline
 │   │   │   ├── RLRouter.java              # Q-Learning Reinforcement Learning Baseline
 │   │   │   └── maxprop/
@@ -178,7 +178,7 @@ To ensure DM-ON remains at the frontier of contemporary networking research, the
 | Spray & Wait (Quota) | $0.309 \pm 0.014$ | $11.6 \pm 0.6$ | $1933 \pm 195$ | $2.50 \pm 0.05$ | $0.128$ | $0.408$ |
 | MaxProp (Shortest-Path) | $0.545 \pm 0.035$ | $189.3 \pm 35.0$ | $1818 \pm 149$ | $4.65 \pm 0.17$ | $0.067$ | $0.457$ |
 
-* **Overhead Collapse:** OPTIMA-R achieves **99.4% overhead reduction** vs. Epidemic (8.4 vs. 1514.7) and **98.9% reduction** vs. PRoPHET (8.4 vs. 784.1).
+* **Overhead Collapse vs. Flooding:** OPTIMA-R (Model 0) achieves **99.4% overhead reduction** vs. Epidemic ($8.4$ vs. $1514.7$) and **98.9% reduction** vs. PRoPHET ($8.4$ vs. $784.1$). However, on INFOCOM 2006 delivery ($0.288 \pm 0.008$ vs. Spray & Wait $0.309 \pm 0.014$) and Fisher metric ($0.408$ vs. $0.408$), OPTIMA-R trails or ties Spray & Wait, which is why OPTIMA-R is kept strictly as an internal anchor baseline while its 40-seed harness, Cliff's delta tests, and adaptive $B_{\max}$ quadratic buffer quota are folded into CLECO and SemInfo-DTN.
 * **Minimal Hop Count:** SemInfo achieves the lowest hop count ($1.65$) across all protocols by refusing low-information redundant transmissions.
 * **Non-Parametric Statistical Significance:** Friedman ANOVA confirms statistically significant discrimination across all metrics ($p = 0.00384$ for delivery, $p = 0.00263$ for overhead, $p = 0.00322$ for hops).
 
@@ -211,7 +211,7 @@ To ensure DM-ON remains at the frontier of contemporary networking research, the
 
 ### 1. Clone & Set Up
 ```bash
-git clone https://github.com/<your-username>/DM-ON-Opportunistic-Routing.git
+git clone https://github.com/Vishal-Chandel/DM-ON-Opportunistic-Routing.git
 cd DM-ON-Opportunistic-Routing
 pip install -r requirements.txt
 ```
@@ -257,10 +257,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 If you find this research or codebase useful in your work, please cite:
 ```bibtex
-@article{dmon_routing2026,
-  title={Dual-Modal Opportunistic Networking: Cross-Layer Erasure-Coded and Information-Theoretic Routing with OPTIMA-R Benchmarks},
-  author={Antigravity Research Team},
-  journal={IEEE Transactions on Mobile Computing (Submitted)},
+@misc{dmon_routing2026,
+  title={Dual-Modal Opportunistic Networking (DM-ON): Cross-Layer Erasure-Coded and Information-Theoretic Routing with OPTIMA-R Internal Anchor Baseline},
+  author={Chandel, Vishal},
+  howpublished={GitHub Repository: https://github.com/Vishal-Chandel/DM-ON-Opportunistic-Routing},
   year={2026}
 }
 ```
